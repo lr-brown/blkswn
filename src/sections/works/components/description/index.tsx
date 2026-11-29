@@ -1,5 +1,7 @@
 import "./styles.css";
 import { Column, Row } from "../../../../components/flex";
+import { Button } from "../../../../components/button";
+import { Divider } from "../../../../components/divider";
 import { InfoChip } from "../../../../components/infoChip";
 import { PortfolioProject } from "../..";
 
@@ -11,8 +13,8 @@ const Description = ({
   link,
 }: PortfolioProject) => (
   <Row className="work-description" gap={12} style={{ marginTop: "24px" }}>
-    <Column gap={24} style={{ flex: 1 }}>
-      <h3>{projectTitle}</h3>
+    <Column gap={8} style={{ flex: 1 }}>
+      <h3 className="text-heading">{projectTitle}</h3>
       <p>{description}</p>
       <Row gap={8} wrap style={{ marginTop: "auto" }}>
         {techStack?.map(({ label, icon }) => (
@@ -24,20 +26,16 @@ const Description = ({
       <Column as={"ul"}>
         {actionItems?.map((text) => (
           <>
-            <div className="horizontal-divider" aria-hidden="true" />
+            <Divider />
             <li>{text}</li>
           </>
         ))}
       </Column>
-      <div
-        className="horizontal-divider"
-        aria-hidden="true"
-        style={{ marginBottom: 16 }}
-      />
+      <Divider style={{ marginBottom: 16 }} />
       {link && (
-        <a href={link.href} style={{ marginTop: "auto" }}>
-          {link?.label}
-        </a>
+        <Button href={link.href} style={{ marginTop: "auto" }}>
+          {link.label}
+        </Button>
       )}
     </Column>
   </Row>

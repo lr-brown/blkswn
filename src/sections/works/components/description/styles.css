@@ -1,15 +1,7 @@
-.horizontal-divider {
-  height: 1px;
-  background-color: var(--dividerColor);
-}
-
 .work-description {
   flex-shrink: 0;
   h3 {
-    font-weight: var(--weight-semibold);
     margin: 0px;
-    font-size: var(--text-xl);
-    font-family: var(--font-display);
   }
   ul {
     list-style: none;
@@ -34,18 +26,4 @@
     margin: 0;
   }
 
-  a {
-    margin-left: auto;
-    border-radius: var(--radius-pill);
-    color: var(--backgroundColor);
-    padding: var(--space-2) var(--space-8);
-    background: var(--secondaryAccentColor);
-    transition: transform var(--dur-fast) var(--ease);
-    text-decoration: none;
-    font-weight: var(--weight-medium);
-
-    &:hover {
-      transform: scale(1.2);
-    }
-  }
 }
