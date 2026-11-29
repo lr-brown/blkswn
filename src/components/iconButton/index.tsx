@@ -13,7 +13,7 @@ export const IconButton = ({
   return (
     <li>
       <a
-        style={{ fill: "white" }}
+        style={{ fill: "var(--offWhite)" }}
         href={href}
         aria-label={label}
         target="_blank"

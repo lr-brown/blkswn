@@ -5,15 +5,11 @@
 .home-text {
   flex: 1 1 0;
   min-width: 0;
-  color: var(--tertiaryTextColor);
-  font-size: var(--text-lg);
+  color: var(--primaryTextColor);
 }
 .home-headline {
-  font-family: var(--font-display);
   margin-top: var(--space-4);
   margin-bottom: var(--space-3);
-  line-height: var(--leading-display);
-  font-size: var(--text-display);
   text-wrap: balance;
 }
 

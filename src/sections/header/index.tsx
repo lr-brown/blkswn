@@ -59,7 +59,7 @@ const Header = () => {
     <>
       <div ref={sentinel} className="header-sentinel" aria-hidden="true" />
       <header className={scrolled ? "scrolled" : ""}>
-        <h1 className="header-title">
+        <h1 className="header-title text-pixel">
           <a href="#home" className="header-title-link">
             <span className="sr-only">Logan Brown</span>
             <span aria-hidden="true">

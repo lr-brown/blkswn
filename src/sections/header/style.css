@@ -21,13 +21,12 @@ header {
 }
 
 .header-title {
-  font-family: var(--font-pixel);
   margin: 0;
   line-height: 1;
   /* Silkscreen has extra ascent above its caps; nudge up as a fallback. */
   transform: translateY(-0.06em);
   user-select: none;
-  color: var(--white);
+  color: var(--primaryTextColor);
 }
 
 .scrolled {
@@ -71,15 +70,17 @@ header {
 .nav-items {
   a {
     text-decoration: none;
-    color: var(--white);
+    color: var(--primaryTextColor);
+    font-weight: var(--weight-bold);
     transition:
       transform var(--dur-fast) var(--ease),
       color var(--dur-fast) var(--ease);
     &.active {
       color: var(--accentColor);
     }
+    
     &:hover {
-      transform: scale(1.2);
+      transform: scale(1.1);
     }
   }
 }

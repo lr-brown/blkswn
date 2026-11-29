@@ -1,6 +1,6 @@
 .home-chip {
   background-color: var(--accentColor);
-  color: var(--white);
+  color: var(--white);;
   display: flex;
   align-items: center;
   padding: var(--space-1) var(--space-2);
@@ -9,7 +9,5 @@
   height: fit-content;
   gap: var(--space-2);
   border-radius: var(--radius-lg);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
   user-select: none;
 }

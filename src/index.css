@@ -15,7 +15,7 @@
 #root {
   min-width: var(--layout-min);
   max-width: var(--layout-max);
-  color: var(--white);
+  color: var(--primaryTextColor);
   font-family: var(--font-body);
   margin-inline: auto;
 }
@@ -25,7 +25,7 @@ body {
   section {
     scroll-snap-align: start;
     scroll-snap-stop: normal;
-    padding: var(--section-pad-y) var(--section-pad-x);
+    padding: var(--space-16) var(--space-3) var(--space-6) var(--space-3);
     height: calc(100dvh);
     min-height: var(--section-min-height);
   }
@@ -45,6 +45,41 @@ body {
     font-weight: var(--weight-bold);
     color: inherit;
   }
+}
+
+p, h1, h2, h3, h4 {
+  margin: 0;
+}
+
+/* Typography */
+.text-display {
+  font-family: var(--font-display);
+  font-size: 4.25rem;
+  line-height: 4rem;
+}
+.text-heading {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: var(--weight-semibold);
+}
+.text-title {
+  font-family: var(--font-display);
+  font-size: 1.10rem;
+  font-weight: var(--weight-semibold);
+}
+.text-lead {
+  font-size: 1.25rem;
+}
+.text-caption {
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+.text-label {
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+}
+.text-pixel {
+  font-family: var(--font-pixel);
 }
 
 /* Hidden visually but still read by screen readers */
@@ -86,7 +121,7 @@ body {
   z-index: 1000;
   padding: var(--space-2) var(--space-3);
   background: var(--black);
-  color: var(--white);
+  color: var(--primaryTextColor);
 }
 .skip-link:focus {
   top: var(--space-2);

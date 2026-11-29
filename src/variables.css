@@ -4,7 +4,7 @@
   --secondaryAccentColor: #c3d8a0;
   --white: #ffffff;
   --offWhite: #c9d8d1;
-  --tertiaryTextColor: var(--offWhite);
+  --primaryTextColor: var(--offWhite);
   --icons: var(--white);
   --accentColorTint: #1a231e75;
   --dividerColor: #2a372f;
@@ -16,12 +16,6 @@
   --font-body: "Inter", sans-serif;
   --font-display: "Space Grotesk", sans-serif;
   --font-pixel: "Silkscreen", sans-serif;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 2.5rem;
-  --text-display: 4.25rem;
-  --leading-display: 4rem;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
@@ -34,7 +28,7 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
-  --space-16: 64px;
+  --space-16: 70px;
 
   /* Radii */
   --radius-xs: 3px;
@@ -45,9 +39,7 @@
 
   /* Layout */
   --layout-min: 1080px;
-  --layout-max: 1280px;
-  --section-pad-y: var(--space-16);
-  --section-pad-x: var(--space-6);
+  --layout-max: 1200px;
   --section-min-height: 640px;
 
   /* Motion */

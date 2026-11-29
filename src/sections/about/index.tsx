@@ -60,7 +60,7 @@ const AboutView = () => {
       aria-labelledby="home-headline"
     >
       <OutlinedImage />
-      <div className="home-text">
+      <div className="home-text text-lead">
         <Row
           as="ul"
           align="center"
@@ -86,7 +86,7 @@ const AboutView = () => {
             label="LinkedIn (opens in a new tab)"
           />
         </Row>
-        <h2 className="home-headline" id="home-headline">
+        <h2 className="home-headline text-display" id="home-headline">
           Hi! I'm Logan, a Software Engineer
         </h2>
         <p className="home-description">
