@@ -13,6 +13,8 @@ export type PortfolioProject = {
   kind: "project";
   projectTitle: string;
   period: string;
+  /** One line, no wrapping: what the product does, who uses it and what you owned. */
+  excerpt?: string;
   description?: string;
   actionItems?: string[];
   techStack?: { label: string; icon: ICONS }[];
@@ -45,7 +47,7 @@ const resolveSelection = (
   { workIndex, subIndex }: WorkSelection,
 ): PortfolioEntry => {
   const entry = entries[workIndex];
-  return !!subIndex && entry.kind === "employer"
+  return subIndex !== undefined && entry.kind === "employer"
     ? entry.projects[subIndex]
     : entry;
 };
@@ -62,14 +64,21 @@ const WorksView = () => {
       as="section"
       align="center"
       id="works"
-      gap="10%"
+      gap={32}
       aria-labelledby="works-heading"
       style={{ boxSizing: "border-box" }}
     >
       <h2 className="sr-only" id="works-heading">
         My work
       </h2>
-      <TimeLine items={WORKS} selection={selection} onSelect={setSelection} />
+      <TimeLine
+        items={WORKS}
+        selection={selection}
+        onSelect={(blah) => {
+          console.log(blah);
+          setSelection(blah);
+        }}
+      />
       <Column
         style={{
           minWidth: "0px",
@@ -88,7 +97,11 @@ const WorksView = () => {
           </>
         ) : (
           <>
-            <Company {...activeProject} parentIndex={selection.workIndex} />
+            <Company
+              {...activeProject}
+              parentIndex={selection.workIndex}
+              onSelect={setSelection}
+            />
           </>
         )}
       </Column>

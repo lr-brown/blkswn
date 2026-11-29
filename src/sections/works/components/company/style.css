@@ -5,3 +5,38 @@
   fill: var(--backgroundColor);
   border-radius: var(--radius-lg);
 }
+
+.project-thumbnail {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+div.project-thumbnail {
+  background: var(--dividerColor);
+}
+
+.project-excerpt {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-list {
+  scrollbar-width: none;
+  /* Fade the bottom edge to hint that more rows are scrollable. */
+  --fade-size: var(--space-8);
+  padding-bottom: var(--fade-size);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--fade-size)),
+    transparent
+  );
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

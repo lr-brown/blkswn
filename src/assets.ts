@@ -26,6 +26,20 @@ export const WORKS: PortfolioEntry[] = [
       {
         kind: "project",
         projectTitle: "Layers Panel",
+        excerpt:
+          "Owned the Layers Panel, giving editor users quick, accessible access to every block in a section.",
+        period: "2023 - 2026",
+        description:
+          "Fully owned and implemented the Layers Panel, which gives users quick, accessible access to every block in a section. It is actively used by 211K accounts per month with ~880K monthly interactions, and most users return to it repeatedly.",
+        techStack: [TECH.typescript, TECH.react, TECH.figma],
+        galleryImages: [],
+        projectType: "desktop",
+      },
+      {
+        kind: "project",
+        projectTitle: "Hide/Show Blocks",
+        excerpt:
+          "Built block visibility controls so editor users can hide and show blocks per breakpoint.",
         period: "2023 - 2026",
         description:
           "Fully owned and implemented the Layers Panel, which gives users quick, accessible access to every block in a section. It is actively used by 211K accounts per month with ~880K monthly interactions, and most users return to it repeatedly.",
@@ -36,6 +50,8 @@ export const WORKS: PortfolioEntry[] = [
       {
         kind: "project",
         projectTitle: "Link Editor Redesign",
+        excerpt:
+          "Redesigned the Link Editor used across 18 website-editing surfaces.",
         period: "2023 - 2026",
         description:
           "Delivered the redesign of the Link Editor, now used across 18 high-traffic website editing surfaces.",
@@ -50,6 +66,8 @@ export const WORKS: PortfolioEntry[] = [
       {
         kind: "project",
         projectTitle: "Layout Suggestions & Layout Switcher",
+        excerpt:
+          "Helped build curated section layout suggestions and the Layout Switcher for editor users.",
         period: "2023 - 2026",
         description:
           "Contributed to Layout Suggestions and the Layout Switcher, used ~600K times per month by 187K+ monthly users. Collaborated closely with Product designers to implement curated, scalable section layout suggestions.",
@@ -60,6 +78,8 @@ export const WORKS: PortfolioEntry[] = [
       {
         kind: "project",
         projectTitle: "Stacks",
+        excerpt:
+          "Helped build Stacks, multi-block layouts with gap control and direct child resizing.",
         period: "2023 - 2026",
         description:
           "Helped deliver Stacks, with ~175K stacks created per month by ~40K users. Worked with a product manager and designers to implement editor fields, advanced gap control, and direct child resizing.",
@@ -74,6 +94,8 @@ export const WORKS: PortfolioEntry[] = [
       {
         kind: "project",
         projectTitle: "Navigation Dropdown Icons",
+        excerpt:
+          "Shipped custom dropdown icons for navigation text across millions of sites.",
         period: "2023 - 2026",
         description:
           "Shipped custom dropdown icons for navigation text, available on millions of websites.",
@@ -84,6 +106,8 @@ export const WORKS: PortfolioEntry[] = [
       {
         kind: "project",
         projectTitle: "Block Duplication",
+        excerpt:
+          "Internship project: built Block Duplication with backend and design partners.",
         period: "Summer 2022",
         description:
           "Internship project: worked alongside a sibling backend team and designers on Block Duplication, which was released soon after the internship and well received by customers.",
