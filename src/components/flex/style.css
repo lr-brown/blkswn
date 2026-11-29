@@ -1,0 +1,22 @@
+/*
+ * Custom properties inherit, so every variable is re-declared here with its
+ * default. That stops a nested Row/Column from picking up its parent's values.
+ * Props set these inline on the element, which overrides these defaults.
+ */
+.flex {
+  --flex-direction: initial;
+  --flex-gap: initial;
+  --flex-align: initial;
+  --flex-justify: flex-initial;
+  --flex-wrap: initial;
+
+  display: flex;
+  flex-direction: var(--flex-direction);
+  gap: var(--flex-gap);
+  align-items: var(--flex-align);
+  justify-content: var(--flex-justify);
+  flex-wrap: var(--flex-wrap);
+}
+.flex.column {
+  --flex-direction: column;
+}
