@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import "./style.css"
+import { Row } from "../../components/flex"
 
 /** Keeps the first letter visible; the rest collapses when the header is `scrolled`. */
 const CollapsibleWord = ({ word }: { word: string }) => (
@@ -66,7 +67,7 @@ const Header = () => {
             </span>
           </a>
         </h1>
-        <nav className="nav-items" aria-label="Primary">
+        <Row as="nav" align="center" justify="evenly" gap={20} className="nav-items" aria-label="Primary">
           {NAV_ITEMS.map(({ id, label }) => (
             <a
               key={id}
@@ -77,7 +78,7 @@ const Header = () => {
               {label}
             </a>
           ))}
-        </nav>
+        </Row>
       </header>
     </>
   )

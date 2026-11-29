@@ -1,8 +1,8 @@
 header {
   display: flex;
-  top: 12px;
+  top: var(--space-3);
   position: sticky;
-  padding: 0px 12px;
+  padding: var(--space-3);
   align-items: center;
   height: 45px;
   z-index: 1;
@@ -20,23 +20,23 @@ header {
 }
 
 .header-title {
-  font-family: "Silkscreen", sans-serif;
+  font-family: var(--font-pixel);
   margin: 0;
   line-height: 1;
   /* Silkscreen has extra ascent above its caps; nudge up as a fallback. */
   transform: translateY(-0.06em);
   user-select: none;
-  color: white;
+  color: var(--white);
 }
 
 .scrolled {
-  margin: 0px 20%;
+  margin: 0px 30%;
   background-color: var(--accentColorTint);
-  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-  border-radius: 17px;
-  padding: 4px 16px;
+  box-shadow: 0px 2px 4px var(--shadowColor);
+  border-radius: var(--radius-lg);
+  padding: var(--space-1) var(--space-4);
   backdrop-filter: blur(20px) saturate(160%);
-  border: rgba(255, 255, 255, 0.11) 1px solid;
+  border: var(--borderColor) 1px solid;
 }
 
 .header-sentinel {
@@ -67,14 +67,10 @@ header {
 }
 
 .nav-items {
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  gap: 20px;
   a {
     text-decoration: none;
-    color: white;
-    transition: transform 200ms var(--ease), color 200ms var(--ease);
+    color: var(--white);
+    transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
     &.active {
       color: var(--accentColor);
     }
