@@ -34,7 +34,11 @@ const Description = ({
         aria-hidden="true"
         style={{ marginBottom: 16 }}
       />
-      {link && <a href={link.href} style={{ marginTop: "auto" }}>{link?.label}</a>}
+      {link && (
+        <a href={link.href} style={{ marginTop: "auto" }}>
+          {link?.label}
+        </a>
+      )}
     </Column>
   </Row>
 );

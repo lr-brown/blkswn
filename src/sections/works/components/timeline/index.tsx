@@ -66,7 +66,10 @@ export const TimeLine = ({
               <TimeLineNode
                 item={item}
                 // An employer stays highlighted while any of its projects is selected.
-                isActive={isSelectedEntry && (isEmployer || selection.subIndex === undefined)}
+                isActive={
+                  isSelectedEntry &&
+                  (isEmployer || selection.subIndex === undefined)
+                }
                 isExpanded={isEmployer ? isSelectedEntry : undefined}
                 onSelect={() =>
                   onSelect({ workIndex, subIndex: isEmployer ? 0 : undefined })

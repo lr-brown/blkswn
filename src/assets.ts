@@ -1,4 +1,4 @@
-import type { PortfolioEntry} from "./sections/works";
+import type { PortfolioEntry } from "./sections/works";
 import { ICONS } from "./icons";
 
 const TECH = {
@@ -15,7 +15,7 @@ const TECH = {
 // Most recent first (drives the timeline).
 export const WORKS: PortfolioEntry[] = [
   {
-    kind: 'employer',
+    kind: "employer",
     companyName: "Squarespace",
     period: "Aug 2023 - Nov 2026",
     role: "Product Engineer",
@@ -24,7 +24,7 @@ export const WORKS: PortfolioEntry[] = [
       "Product Engineer on the Layout & Styling team, building core website-editing features in Squarespace's Fluid Engine editor. Previously a Product Engineering Intern on the same team (May - Aug 2022). Also first responder to product incidents through the on-call rotation, using Sentry to diagnose and resolve issues.",
     projects: [
       {
-        kind: 'project',
+        kind: "project",
         projectTitle: "Layers Panel",
         period: "2023 - 2026",
         description:
@@ -34,7 +34,7 @@ export const WORKS: PortfolioEntry[] = [
         projectType: "desktop",
       },
       {
-        kind: 'project',
+        kind: "project",
         projectTitle: "Link Editor Redesign",
         period: "2023 - 2026",
         description:
@@ -48,7 +48,7 @@ export const WORKS: PortfolioEntry[] = [
         projectType: "desktop",
       },
       {
-        kind: 'project',
+        kind: "project",
         projectTitle: "Layout Suggestions & Layout Switcher",
         period: "2023 - 2026",
         description:
@@ -58,7 +58,7 @@ export const WORKS: PortfolioEntry[] = [
         projectType: "desktop",
       },
       {
-        kind: 'project',
+        kind: "project",
         projectTitle: "Stacks",
         period: "2023 - 2026",
         description:
@@ -72,7 +72,7 @@ export const WORKS: PortfolioEntry[] = [
         projectType: "desktop",
       },
       {
-        kind: 'project',
+        kind: "project",
         projectTitle: "Navigation Dropdown Icons",
         period: "2023 - 2026",
         description:
@@ -82,7 +82,7 @@ export const WORKS: PortfolioEntry[] = [
         projectType: "desktop",
       },
       {
-        kind: 'project',
+        kind: "project",
         projectTitle: "Block Duplication",
         period: "Summer 2022",
         description:
@@ -98,7 +98,7 @@ export const WORKS: PortfolioEntry[] = [
     ],
   },
   {
-    kind: 'project',
+    kind: "project",
     projectTitle: "OurCampus",
     period: "2020 - 2023",
     description:
@@ -108,7 +108,7 @@ export const WORKS: PortfolioEntry[] = [
       "Built on-campus dining menus, replacing slow-to-find menus on the school website",
       "Onboarded new team members with Flutter learning resources and examples",
     ],
-    techStack: [TECH.react, TECH.flutter, TECH.css, TECH.figma,],
+    techStack: [TECH.react, TECH.flutter, TECH.css, TECH.figma],
     galleryImages: [
       "/images/ourcampus/1.png",
       "/images/ourcampus/2.png",
@@ -120,7 +120,7 @@ export const WORKS: PortfolioEntry[] = [
     projectType: "mobile",
   },
   {
-    kind: 'project',
+    kind: "project",
     projectTitle: "Privacy Pioneer",
     period: "2020 - 2023",
     description:
@@ -145,7 +145,7 @@ export const WORKS: PortfolioEntry[] = [
     projectType: "desktop",
   },
   {
-    kind: 'project',
+    kind: "project",
     projectTitle: "Enigma",
     period: "Spring 2021",
     description:
@@ -156,7 +156,10 @@ export const WORKS: PortfolioEntry[] = [
       "Worked out team roles and workflow ourselves, across very different coding experience",
     ],
     techStack: [TECH.unity],
-    link: { label: "View on GitHub", href: "https://github.com/Enigma-IDEA350/enigma" },
+    link: {
+      label: "View on GitHub",
+      href: "https://github.com/Enigma-IDEA350/enigma",
+    },
     galleryImages: [
       "/images/enigma/1.png",
       "/images/enigma/2.png",

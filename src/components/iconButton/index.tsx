@@ -13,13 +13,13 @@ export const IconButton = ({
   return (
     <li>
       <a
-        style={{fill: 'white'}}
+        style={{ fill: "white" }}
         href={href}
         aria-label={label}
         target="_blank"
         rel="noopener noreferrer"
       >
-        <Flex as='span' className="icon" aria-hidden="true">
+        <Flex as="span" className="icon" aria-hidden="true">
           {getIcon(icon, "20px")}
         </Flex>
       </a>

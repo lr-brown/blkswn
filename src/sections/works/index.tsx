@@ -8,22 +8,21 @@ import { ICONS } from "../../icons";
 import { WORKS } from "../../assets";
 import { Company } from "./components/company";
 
-
 /** What you have today, with a few additions the mockups need. */
 export type PortfolioProject = {
-  kind: 'project';
+  kind: "project";
   projectTitle: string;
   period: string;
   description?: string;
   actionItems?: string[];
   techStack?: { label: string; icon: ICONS }[];
   link?: { label: string; href: string };
-  galleryImages: string[]
-  projectType: 'mobile' | 'desktop'
-}
+  galleryImages: string[];
+  projectType: "mobile" | "desktop";
+};
 
 export type EmployerChapter = {
-  kind: 'employer';
+  kind: "employer";
   companyName: string;
   period: string;
   role: string;
@@ -43,17 +42,20 @@ export type WorkSelection = { workIndex: number; subIndex?: number };
 /** Resolves a selection to the project it points at (an employer's first project when none is chosen). */
 const resolveSelection = (
   entries: PortfolioEntry[],
-  { workIndex, subIndex}: WorkSelection,
+  { workIndex, subIndex }: WorkSelection,
 ): PortfolioEntry => {
   const entry = entries[workIndex];
-  return !!subIndex && entry.kind==='employer' ? entry.projects[subIndex] : entry;
+  return !!subIndex && entry.kind === "employer"
+    ? entry.projects[subIndex]
+    : entry;
 };
-
-
 
 const WorksView = () => {
   const [selection, setSelection] = useState<WorkSelection>({ workIndex: 0 });
-  const activeProject = useMemo(() => resolveSelection(WORKS, selection), [selection]);
+  const activeProject = useMemo(
+    () => resolveSelection(WORKS, selection),
+    [selection],
+  );
 
   return (
     <Row
@@ -62,21 +64,33 @@ const WorksView = () => {
       id="works"
       gap="10%"
       aria-labelledby="works-heading"
-      style={{ boxSizing: 'border-box'}}
+      style={{ boxSizing: "border-box" }}
     >
       <h2 className="sr-only" id="works-heading">
         My work
       </h2>
       <TimeLine items={WORKS} selection={selection} onSelect={setSelection} />
-      <Column style={{ minWidth: "0px", minHeight: "0px", flex: 1, alignSelf: "stretch" }}>
-      {activeProject?.kind === 'project' ? <>
-        <Gallery projectType={activeProject.projectType} photos={activeProject.galleryImages} />
-        <Description {...activeProject} />
-        </> : 
+      <Column
+        style={{
+          minWidth: "0px",
+          minHeight: "0px",
+          flex: 1,
+          alignSelf: "stretch",
+        }}
+      >
+        {activeProject?.kind === "project" ? (
           <>
-            <Company {...activeProject}  parentIndex={selection.workIndex}/>
+            <Gallery
+              projectType={activeProject.projectType}
+              photos={activeProject.galleryImages}
+            />
+            <Description {...activeProject} />
           </>
-        }
+        ) : (
+          <>
+            <Company {...activeProject} parentIndex={selection.workIndex} />
+          </>
+        )}
       </Column>
     </Row>
   );

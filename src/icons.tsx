@@ -1,4 +1,3 @@
-
 export type IconProps = { size: string };
 
 export const LocationPin = ({ size }: IconProps) => (
@@ -214,7 +213,7 @@ export enum ICONS {
   JAVASCRIPT = "javascript",
   LOCATION_PIN = "location_pin",
   CV = "cv",
-  SQUARESPACE= 'squarespace'
+  SQUARESPACE = "squarespace",
 }
 
 export const getIcon = (icon: ICONS, size: string) => {
@@ -250,7 +249,7 @@ export const getIcon = (icon: ICONS, size: string) => {
     case ICONS.CV:
       return <CV size={size} />;
     case ICONS.SQUARESPACE:
-      return <Squarespace size={size} /> 
+      return <Squarespace size={size} />;
     default:
       return <ReactIcon size={size} />;
   }

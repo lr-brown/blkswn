@@ -1,7 +1,6 @@
-
-import WorksView from "./sections/works"
-import AboutView from "./sections/about"
-import Header from "./sections/header"
+import WorksView from "./sections/works";
+import AboutView from "./sections/about";
+import Header from "./sections/header";
 
 function App() {
   return (
@@ -10,15 +9,12 @@ function App() {
         Skip to content
       </a>
       <Header />
-      <main
-        id="main-content"
-        tabIndex={-1}
-      >
+      <main id="main-content" tabIndex={-1}>
         <AboutView />
         <WorksView />
       </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

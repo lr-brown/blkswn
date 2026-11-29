@@ -1,19 +1,18 @@
+import "./style.css";
 
-import "./style.css"
-
-type Align = "start" | "center" | "end" | "stretch" | "baseline"
-type Justify = "start" | "center" | "end" | "between" | "around" | "evenly"
+type Align = "start" | "center" | "end" | "stretch" | "baseline";
+type Justify = "start" | "center" | "end" | "between" | "around" | "evenly";
 
 type FlexProps = Omit<React.HTMLAttributes<HTMLElement>, "style"> & {
   /** Element to render, e.g. "ul", "section", "nav". Defaults to "div". */
-  as?: React.ElementType
+  as?: React.ElementType;
   /** Number is treated as px; strings are passed through (e.g. "1rem"). */
-  gap?: number | string
-  align?: Align
-  justify?: Justify
-  wrap?: boolean
-  style?: React.CSSProperties
-}
+  gap?: number | string;
+  align?: Align;
+  justify?: Justify;
+  wrap?: boolean;
+  style?: React.CSSProperties;
+};
 
 const ALIGN: Record<Align, string> = {
   start: "flex-start",
@@ -21,7 +20,7 @@ const ALIGN: Record<Align, string> = {
   end: "flex-end",
   stretch: "stretch",
   baseline: "baseline",
-}
+};
 
 const JUSTIFY: Record<Justify, string> = {
   start: "flex-start",
@@ -30,7 +29,7 @@ const JUSTIFY: Record<Justify, string> = {
   between: "space-between",
   around: "space-around",
   evenly: "space-evenly",
-}
+};
 
 export const Flex = ({
   as: Tag = "div",
@@ -43,11 +42,12 @@ export const Flex = ({
   style,
   ...rest
 }: FlexProps & { direction?: "row" | "column" }) => {
-  const vars: Record<string, string> = {}
-  if (gap !== undefined) vars["--flex-gap"] = typeof gap === "number" ? `${gap}px` : gap
-  if (align) vars["--flex-align"] = ALIGN[align]
-  if (justify) vars["--flex-justify"] = JUSTIFY[justify]
-  if (wrap) vars["--flex-wrap"] = "wrap"
+  const vars: Record<string, string> = {};
+  if (gap !== undefined)
+    vars["--flex-gap"] = typeof gap === "number" ? `${gap}px` : gap;
+  if (align) vars["--flex-align"] = ALIGN[align];
+  if (justify) vars["--flex-justify"] = JUSTIFY[justify];
+  if (wrap) vars["--flex-wrap"] = "wrap";
 
   return (
     <Tag
@@ -57,8 +57,10 @@ export const Flex = ({
         .join(" ")}
       style={{ ...vars, ...style } as React.CSSProperties}
     />
-  )
-}
+  );
+};
 
-export const Row = (props: FlexProps) => <Flex {...props} direction="row" />
-export const Column = (props: FlexProps) => <Flex {...props} direction="column" />
+export const Row = (props: FlexProps) => <Flex {...props} direction="row" />;
+export const Column = (props: FlexProps) => (
+  <Flex {...props} direction="column" />
+);

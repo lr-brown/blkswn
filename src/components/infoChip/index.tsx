@@ -1,5 +1,5 @@
 import { ICONS, getIcon } from "../../icons";
-import './style.css'
+import "./style.css";
 
 export const InfoChip = ({ icon, text }: { icon: ICONS; text: string }) => {
   return (

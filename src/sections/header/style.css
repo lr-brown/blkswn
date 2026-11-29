@@ -7,7 +7,8 @@ header {
   height: 45px;
   z-index: 1;
   justify-content: space-between;
-  transition: margin var(--dur) var(--ease),
+  transition:
+    margin var(--dur) var(--ease),
     background-color var(--dur) var(--ease),
     box-shadow var(--dur) var(--ease),
     border-radius var(--dur) var(--ease),
@@ -54,7 +55,8 @@ header {
   display: inline-grid;
   grid-template-columns: 1fr;
   vertical-align: bottom;
-  transition: grid-template-columns var(--dur-slow) var(--ease),
+  transition:
+    grid-template-columns var(--dur-slow) var(--ease),
     opacity var(--dur-slow) var(--ease);
 }
 .name-rest > span {
@@ -70,7 +72,9 @@ header {
   a {
     text-decoration: none;
     color: var(--white);
-    transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+    transition:
+      transform var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
     &.active {
       color: var(--accentColor);
     }
