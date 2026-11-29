@@ -1,14 +1,17 @@
 /* Timeline */
 .timeline {
   position: relative;
-  min-width: fit-content;
+  width: fit-content;
+  max-width: 250px;
+  flex-shrink: 0;
   height: 100%;
 }
 
 .timeline-item {
-  flex: 1 1;
-  &:last-child {
-    flex: 0 1;
+  min-width: 0;
+  margin-top: auto;
+  &:first-child {
+    margin-top: 0;
   }
 }
 
@@ -28,8 +31,52 @@
   background-color: var(--offWhite);
 }
 
+.timeline-subgroup {
+  display: grid;
+  grid-template-rows: 0fr;
+  flex: 0 0 auto;
+  margin-top: var(--space-3);
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur) var(--ease),
+    flex-grow var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+
+  &.open {
+    grid-template-rows: 1fr;
+    /* Take the free space in the column, like the sub-items did as direct children. */
+    opacity: 1;
+  }
+}
+
+.timeline-subnodes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  gap: var(--space-3);
+  list-style: none;
+}
+
 .sub-item {
+  transform: translateX(-8px);
+  opacity: 0;
+  transition:
+    transform var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+  transition-delay: calc(var(--i, 0) * 40ms);
+  margin: 0;
+
+  .timeline-subgroup.open & {
+    transform: none;
+    opacity: 1;
+  }
+
   .dot-wrapper {
+  flex-shrink: 0;
     position: relative;
     margin-left: var(--space-6);
 
@@ -53,6 +100,8 @@
   background: none;
   color: inherit;
   font: inherit;
+  min-width: 0;
+  max-width: 100%;
   text-align: left;
   cursor: pointer;
 }
@@ -87,12 +136,18 @@
 }
 
 .node-period {
-  font-size: var(--text-sm);
   color: var(--secondaryAccentColor);
 }
 
-.node-title {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  font-family: var(--font-display);
+.node-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-subgroup,
+  .sub-item {
+    /* flex-grow and grid rows included */
+    transition: none;
+  }
 }

@@ -8,6 +8,7 @@ const TimeLineNode = ({
   isActive,
   isExpanded,
   isSubItem,
+  index,
   onSelect,
 }: {
   item: PortfolioEntry;
@@ -15,9 +16,18 @@ const TimeLineNode = ({
   /** Only set on employer nodes: whether their sub-items are showing. */
   isExpanded?: boolean;
   isSubItem?: boolean;
+  /** Position within the sub-list, used to stagger the reveal. */
+  index?: number;
   onSelect: () => void;
 }) => (
-  <li className={`timeline-item ${isSubItem ? "sub-item" : ""}`}>
+  <li
+    className={`timeline-item ${isSubItem ? "sub-item" : ""}`}
+    style={
+      index !== undefined
+        ? ({ "--i": index } as React.CSSProperties)
+        : undefined
+    }
+  >
     <button
       type="button"
       className="timeline-button"
@@ -31,8 +41,8 @@ const TimeLineNode = ({
         />
       </span>
       <Column as="span" className="node-text">
-        <span className="node-period">{item.period}</span>
-        <span className="node-title">
+        <span className="node-period text-caption">{item.period}</span>
+        <span className="node-title text-title">
           {item.kind === "project" ? item.projectTitle : item.companyName}
         </span>
       </Column>
@@ -52,12 +62,7 @@ export const TimeLine = ({
   return (
     <Column className="timeline">
       <div className="line" aria-hidden="true" />
-      <Column
-        as="ol"
-        justify="between"
-        className="timeline-nodes"
-        aria-label="Work history"
-      >
+      <Column as="ol" className="timeline-nodes" aria-label="Work history">
         {items.map((item, workIndex) => {
           const isSelectedEntry = selection.workIndex === workIndex;
           const isEmployer = item.kind === "employer";
@@ -71,21 +76,30 @@ export const TimeLine = ({
                   (isEmployer || selection.subIndex === undefined)
                 }
                 isExpanded={isEmployer ? isSelectedEntry : undefined}
-                onSelect={() =>
-                  onSelect({ workIndex, subIndex: isEmployer ? 0 : undefined })
-                }
+                onSelect={() => onSelect({ workIndex, subIndex: undefined })}
               />
-              {isEmployer && isSelectedEntry
-                ? item.projects.map((subItem, subIndex) => (
-                    <TimeLineNode
-                      key={`${workIndex}-${subIndex}`}
-                      item={subItem}
-                      isSubItem
-                      isActive={(selection.subIndex ?? 0) === subIndex}
-                      onSelect={() => onSelect({ workIndex, subIndex })}
-                    />
-                  ))
-                : null}
+              {isEmployer ? (
+                <li
+                  className={`timeline-subgroup ${isSelectedEntry ? "open" : ""}`}
+                  // Keeps collapsed buttons out of the tab order and a11y tree.
+                  inert={!isSelectedEntry}
+                >
+                  <ol className="timeline-subnodes">
+                    {item.projects.map((subItem, subIndex) => (
+                      <TimeLineNode
+                        key={`${workIndex}-${subIndex}`}
+                        item={subItem}
+                        isSubItem
+                        index={subIndex}
+                        isActive={
+                          isSelectedEntry && selection.subIndex === subIndex
+                        }
+                        onSelect={() => onSelect({ workIndex, subIndex })}
+                      />
+                    ))}
+                  </ol>
+                </li>
+              ) : null}
             </Fragment>
           );
         })}
