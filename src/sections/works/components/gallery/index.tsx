@@ -1,40 +1,73 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import './style.css'
+import { Row } from '../../../../components/flex'
 
-const Gallery = ({
-  orientation,
-  photos=['green', 'red', 'blue', 'yellow'],
-  width = "85%",
+const CrossFadeImagePreview = ({
+  photos,
+  selectedIndex,
 }: {
-  orientation: "landscape" | "portrait";
-  photos?: string[];
-  width?: string;
-  }) => {
-  const [selectedMediaIndex, setSelectedMediaIndex] = useState(0);
+  photos: string[];
+  selectedIndex: number;
+}) => {
   // The layer underneath, visible while the new one fades in.
-  const [previousMediaIndex, setPreviousMediaIndex] = useState(0);
-
-  const handleChangeMainImage = useCallback((index: number) => {
-    if (index === selectedMediaIndex) return;
-    setPreviousMediaIndex(selectedMediaIndex);
-    setSelectedMediaIndex(index);
-  }, [selectedMediaIndex])
+  const [underlayIndex, setUnderlayIndex] = useState(selectedIndex);
 
   return (
-    <div className="gallery-wrapper" style={{ width }}>
-      {orientation === 'landscape' && <div className="main-image" style={{ backgroundColor: photos[previousMediaIndex] }}>
-        <div
-          key={selectedMediaIndex}
-          className="main-image-layer"
-          style={{ backgroundColor: photos[selectedMediaIndex] }}
-          onAnimationEnd={() => setPreviousMediaIndex(selectedMediaIndex)}
-        />
-      </div>}
-      <div className="other-images-row">
-        {photos.map((color, index) => (
-          <div key={index} onClick={() => handleChangeMainImage(index)} className={`child${orientation ==='portrait' ? ' portrait' : ''}`} style={{ backgroundColor: color }}/>
-        ))}
-      </div>
+    <div className="main-image">
+      <img
+        className="main-image-layer"
+        src={photos[underlayIndex]}
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        key={selectedIndex}
+        className="main-image-layer fade-in"
+        src={photos[selectedIndex]}
+        alt={`Project screenshot ${selectedIndex + 1} of ${photos.length}`}
+        onAnimationEnd={() => setUnderlayIndex(selectedIndex)}
+      />
+    </div>
+  );
+};
+
+const Gallery = ({
+  projectType,
+  photos,
+}: {
+  projectType: "mobile" | "desktop";
+  photos: string[];
+  }) => {
+  const [selectedMediaIndex, setSelectedMediaIndex] = useState(0);
+
+  const handleChangeMainImage = useCallback((index: number) => {
+    setSelectedMediaIndex(index);
+  }, [])
+
+  return (
+    <div className="gallery">
+      {projectType === 'desktop' &&
+        <CrossFadeImagePreview photos={photos} selectedIndex={selectedMediaIndex} />}
+      <Row align="center" gap={24} className={`gallery-row ${projectType === 'mobile' ? 'portrait' : ''}`}>
+          {photos.map((src, index) => (
+            <img
+              key={index}
+              src={src}
+              alt={`Show screenshot ${index + 1} of ${photos.length}`}
+              role="button"
+              tabIndex={0}
+              aria-pressed={index === selectedMediaIndex}
+              onClick={() => handleChangeMainImage(index)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleChangeMainImage(index);
+                }
+              }}
+              className="child"
+            />
+          ))}
+      </Row>
     </div>
   );
 };

@@ -1,0 +1,51 @@
+.horizontal-divider {
+  height: 1px;
+  background-color: var(--dividerColor);
+}
+
+.work-description {
+  flex-shrink: 0;
+  h3 {
+    font-weight: var(--weight-semibold);
+    margin: 0px;
+    font-size: var(--text-xl);
+    font-family: var(--font-display);
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+
+  ul li {
+    margin: var(--space-4) 0px;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2); /* Space between bullet and text */
+  }
+
+  ul li::before {
+    content: "•";
+    color: var(--secondaryAccentColor);
+    flex-shrink: 0; /* Prevents the bullet from squishing */
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    margin-left: auto;
+    border-radius: var(--radius-pill);
+    color: var(--backgroundColor);
+    padding: var(--space-2) var(--space-8);
+    background: var(--secondaryAccentColor);
+    transition: transform var(--dur-fast) var(--ease);
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+
+    &:hover{
+      transform: scale(1.2);
+    }
+  }
+}

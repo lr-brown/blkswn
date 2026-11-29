@@ -1,0 +1,7 @@
+.icon-wrapper {
+  width: 84px;
+  height: 84px;
+  background: var(--accentColor);
+  fill: var(--backgroundColor);
+  border-radius: var(--radius-lg);
+}
