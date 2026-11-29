@@ -40,11 +40,16 @@ const OutlinedImage = () => (
         </feMerge>
       </filter>
     </svg>
-    <img
-      className="home-picture"
-      src="/images/logan.png"
-      alt="Portrait of Logan Brown"
-    />
+    <div className="home-portrait">
+      <img
+        className="home-picture"
+        src="/images/logan.png"
+        alt="Portrait of Logan Brown with his dog, Shea, peeking out of a backpack"
+      />
+      <span className="speech-bubble" aria-hidden="true">
+        I'm Shea!
+      </span>
+    </div>
   </>
 );
 
