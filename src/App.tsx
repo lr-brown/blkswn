@@ -1,8 +1,7 @@
-import React from "react"
-import AboutView from "./sections/about"
+
 import WorksView from "./sections/works"
-import HomeView from "./sections/home"
-import Header from "./components/header"
+import AboutView from "./sections/about"
+import Header from "./sections/header"
 
 function App() {
   return (
@@ -15,7 +14,6 @@ function App() {
         id="main-content"
         tabIndex={-1}
       >
-        <HomeView />
         <AboutView />
         <WorksView />
       </main>

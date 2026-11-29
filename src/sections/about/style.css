@@ -1,5 +1,49 @@
-.intro-text {
-  display: inline;
-  font-weight: 500;
-  line-height: 1.4;
+.home {
+  scroll-margin-top: 45px;
+}
+
+.home-text {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--tertiaryTextColor);
+  font-size: var(--text-lg);
+}
+.home-headline {
+  font-family: var(--font-display);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-3);
+  line-height: var(--leading-display);
+  font-size: var(--text-display);
+  text-wrap: balance;
+}
+
+.home-chips-row-header {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-picture {
+  box-sizing: border-box;
+  /* min-width/min-height: 0 stops the image's intrinsic size from setting
+     the flex minimum, which Chrome and Firefox resolve differently. */
+  flex: 0 1 auto;
+  width: clamp(220px, 28vw, 380px);
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: var(--space-5);
+  aspect-ratio: 1/1;
+  border-bottom-right-radius: 30%;
+  border-bottom-left-radius: 30%;
+  /* defined inline in home/index.tsx (feMorphology dilate, two rings) */
+  filter: url(#portrait-outline);
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
