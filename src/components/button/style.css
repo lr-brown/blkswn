@@ -1,0 +1,21 @@
+.button {
+  margin-left: auto;
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-8);
+  transition: transform var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+  text-decoration: none;
+  font-weight: var(--weight-medium);
+  color: var(--secondaryAccentColor);
+  border: var(--secondaryAccentColor) 1px solid;
+  text-wrap: nowrap;
+  height: min-content;
+  &:hover {
+    background: var(--secondaryAccentColor);
+    color: var(--backgroundColor);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
