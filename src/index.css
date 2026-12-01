@@ -4,7 +4,7 @@
   scroll-behavior: smooth;
   background-color: var(--backgroundColor);
   margin-inline: auto;
-  scroll-snap-type: y proximity; /* or "mandatory" for strict snapping */
+  scroll-snap-type: y mandatory; /* or "mandatory" for strict snapping */
 }
 *,
 *::before,

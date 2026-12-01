@@ -30,7 +30,7 @@ const BackgroundView = () => {
                 <span className="background-period">{job.period}</span>
                 <Column>
                   <span className="text-title">{job.company}</span>
-                  <span className="text-title">{job.role}</span>
+                  <span>{job.role}</span>
                 </Column>
               </Row>
               <Divider />
@@ -38,7 +38,7 @@ const BackgroundView = () => {
           ))}
         </ul>
         <h3 className="background-heading background-education">Education</h3>
-        <span className="text-heading">Wesleyan University</span>
+        <span className="text-title">Wesleyan University</span>
         <span>
           BA in Computer Science <br /> Minor in Integrated Design and
           Engineering

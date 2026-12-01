@@ -105,7 +105,7 @@ const WorksView = () => {
       </h2>
       <TimeLine items={WORKS} selection={selection} onSelect={handleSelect} />
       {!isMobile ? (
-        <Column className="works-detail">
+        <Column className="works-detail" key={activeProject.projectTitle}>
           <Gallery
             projectType={activeProject.projectType}
             media={activeProject.galleryMedia}
