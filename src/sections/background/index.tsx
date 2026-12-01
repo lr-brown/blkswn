@@ -7,8 +7,10 @@ const BackgroundView = () => {
   return (
     <Row
       gap={64}
-      as="div"
+      as="section"
       align="center"
+      id="experience"
+      className="background"
       aria-labelledby="background-heading"
     >
       <h2 className="text-display" id="background-heading">

@@ -1,6 +1,7 @@
 import WorksView from "./sections/works";
-import AboutView from "./sections/about";
 import Header from "./sections/header";
+import BackgroundView from "./sections/background";
+import IntroView from "./sections/intro";
 
 function App() {
   return (
@@ -10,7 +11,8 @@ function App() {
       </a>
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <AboutView />
+        <IntroView />
+        <BackgroundView />
         <WorksView />
       </main>
     </>

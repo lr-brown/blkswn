@@ -6,40 +6,6 @@ import { IconButton } from "../../components/iconButton";
 
 const OutlinedImage = () => (
   <>
-    <svg className="svg-defs" aria-hidden="true" focusable="false">
-      <filter
-        id="portrait-outline"
-        x="-20%"
-        y="-20%"
-        width="140%"
-        height="140%"
-        colorInterpolationFilters="sRGB"
-      >
-        {/* outer ring: 13px accent (6px inner + 7px accent) */}
-        <feMorphology
-          in="SourceAlpha"
-          operator="dilate"
-          radius="20"
-          result="outerShape"
-        />
-        <feFlood className="flood-accent" />
-        <feComposite in2="outerShape" operator="in" result="outerRing" />
-        {/* inner ring: 6px off-white */}
-        <feMorphology
-          in="SourceAlpha"
-          operator="dilate"
-          radius="8"
-          result="innerShape"
-        />
-        <feFlood className="flood-off-white" />
-        <feComposite in2="innerShape" operator="in" result="innerRing" />
-        <feMerge>
-          <feMergeNode in="outerRing" />
-          <feMergeNode in="innerRing" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-    </svg>
     <div className="intro-portrait">
       <img
         className="intro-picture"
@@ -56,7 +22,7 @@ const OutlinedImage = () => (
 const IntroView = () => {
   return (
     <Row
-      as="div"
+      as="section"
       align="center"
       justify="center"
       gap={64}
@@ -91,7 +57,7 @@ const IntroView = () => {
           <li>
             <IconButton
               icon={ICONS.CV}
-              href="https://www.linkedin.com/in/lrbrown-1/"
+              href="/LB_Resume.pdf"
               label="CV (opens in a new tab)"
             />
           </li>
@@ -100,7 +66,7 @@ const IntroView = () => {
           Hi! I'm Logan, a Software Engineer
         </h2>
         <p className="intro-description">
-          Based in the DMV area. I have professional experience in Frontend
+          based in the DMV area. I have professional experience in Frontend
           Product Engineering but skills and interest in Full-stack and Video
           Game development.
         </p>

@@ -1,3 +1,9 @@
+@media (max-width: 720px) {
+  .background {
+    flex-direction: column;
+  }
+}
+
 .background-content {
   flex: 1;
 }

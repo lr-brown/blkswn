@@ -14,7 +14,7 @@ const CollapsibleWord = ({ word }: { word: string }) => (
 
 // `id` is the id of the section element each link scrolls to.
 const NAV_ITEMS = [
-  { id: "about", label: "About Me" },
+  { id: "experience", label: "Experience" },
   { id: "works", label: "My Work" },
 ];
 
