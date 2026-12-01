@@ -3,10 +3,13 @@ import Description from "./components/description";
 import { Column, Row } from "../../components/flex";
 import { TimeLine } from "./components/timeline";
 import Gallery from "./components/gallery";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ICONS } from "../../icons";
 import { WORKS } from "../../assets";
-import { Company } from "./components/company";
+import { hashToSelection, selectionToHash } from "./selection";
+import { useMediaQuery } from "../../useMediaQuery";
+
+export type GalleryMedia = { type: "image" | "video"; src: string };
 
 /** What you have today, with a few additions the mockups need. */
 export type PortfolioProject = {
@@ -19,7 +22,7 @@ export type PortfolioProject = {
   actionItems?: string[];
   techStack?: { label: string; icon: ICONS }[];
   link?: { label: string; href: string };
-  galleryImages: string[];
+  galleryMedia: GalleryMedia[];
   projectType: "mobile" | "desktop";
 };
 
@@ -45,15 +48,46 @@ export type WorkSelection = { workIndex: number; subIndex?: number };
 const resolveSelection = (
   entries: PortfolioEntry[],
   { workIndex, subIndex }: WorkSelection,
-): PortfolioEntry => {
+): PortfolioProject => {
   const entry = entries[workIndex];
-  return subIndex !== undefined && entry.kind === "employer"
-    ? entry.projects[subIndex]
-    : entry;
+  return entry.kind === "employer" ? entry.projects[subIndex ?? 0] : entry;
 };
 
 const WorksView = () => {
-  const [selection, setSelection] = useState<WorkSelection>({ workIndex: 0 });
+
+  const isMobile = useMediaQuery("(max-width: 720px)");
+  const [selection, setSelection] = useState<WorkSelection>(
+    () =>
+      hashToSelection(WORKS, window.location.hash) ?? {
+        workIndex: 0,
+        subIndex: 0,
+      },
+  );
+
+  // Opening a shared link: the browser can't find an element for
+  // "#works/...", so scroll to the section ourselves.
+  useEffect(() => {
+    if (hashToSelection(WORKS, window.location.hash)) {
+      document.getElementById("works")?.scrollIntoView();
+    }
+  }, []);
+
+  // Back/Forward or a hash edited by hand.
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = hashToSelection(WORKS, window.location.hash);
+      if (next) setSelection(next);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  // replaceState keeps Back from stepping through every click, and doesn't
+  // fire hashchange, so it can't loop.
+  const handleSelect = useCallback((next: WorkSelection) => {
+    setSelection(next);
+    window.history.replaceState(null, "", selectionToHash(WORKS, next));
+  }, []);
   const activeProject = useMemo(
     () => resolveSelection(WORKS, selection),
     [selection],
@@ -66,45 +100,20 @@ const WorksView = () => {
       id="works"
       gap={32}
       aria-labelledby="works-heading"
-      style={{ boxSizing: "border-box" }}
     >
       <h2 className="sr-only" id="works-heading">
         My work
       </h2>
-      <TimeLine
-        items={WORKS}
-        selection={selection}
-        onSelect={(blah) => {
-          console.log(blah);
-          setSelection(blah);
-        }}
-      />
-      <Column
-        style={{
-          minWidth: "0px",
-          minHeight: "0px",
-          flex: 1,
-          alignSelf: "stretch",
-        }}
-      >
-        {activeProject?.kind === "project" ? (
-          <>
-            <Gallery
-              projectType={activeProject.projectType}
-              photos={activeProject.galleryImages}
-            />
-            <Description {...activeProject} />
-          </>
-        ) : (
-          <>
-            <Company
-              {...activeProject}
-              parentIndex={selection.workIndex}
-              onSelect={setSelection}
-            />
-          </>
-        )}
-      </Column>
+      <TimeLine items={WORKS} selection={selection} onSelect={handleSelect} />
+      {!isMobile ? (
+        <Column className="works-detail">
+          <Gallery
+            projectType={activeProject.projectType}
+            media={activeProject.galleryMedia}
+          />
+          <Description {...activeProject} />
+        </Column>
+      ) : null}
     </Row>
   );
 };

@@ -7,6 +7,12 @@
   height: 100%;
 }
 
+@media (max-width: 720px) {
+  .timeline{
+    max-width: unset;
+  }
+}
+
 .timeline-item {
   min-width: 0;
   margin-top: auto;
@@ -57,7 +63,7 @@
   overflow: hidden;
   margin: 0;
   padding: 0;
-  gap: var(--space-3);
+  gap: var(--space-4);
   list-style: none;
 }
 
@@ -103,6 +109,7 @@
   min-width: 0;
   max-width: 100%;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -116,8 +123,8 @@
 
 .timeline-dot {
   z-index: 1;
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background-color: var(--offWhite);
   transition:
@@ -130,8 +137,7 @@
 
   &.active {
     background-color: var(--accentColor);
-    filter: drop-shadow(0 0 1.5px var(--secondaryAccentColor));
-    transform: scale(1.5);
+    transform: scale(1.1);
   }
 }
 
@@ -149,5 +155,21 @@
   .sub-item {
     /* flex-grow and grid rows included */
     transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .timeline {
+    height: auto;
+    max-width: none;
+    width: 100%;
+  }
+
+  .timeline-nodes {
+    height: auto;
+  }
+
+  .timeline-item {
+    margin-top: 0;
   }
 }

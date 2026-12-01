@@ -12,28 +12,31 @@ const Description = ({
   techStack,
   link,
 }: PortfolioProject) => (
-  <Row className="work-description" gap={12} style={{ marginTop: "24px" }}>
-    <Column gap={8} style={{ flex: 1 }}>
+  <Row className="work-description" gap={12}>
+    <Column gap={8} className="work-column">
       <h3 className="text-heading">{projectTitle}</h3>
       <p>{description}</p>
-      <Row gap={8} wrap style={{ marginTop: "auto" }}>
+      <Row
+        as="ul"
+        gap={8}
+        wrap
+        className="work-tech-stack"
+        aria-label="Tech stack"
+      >
         {techStack?.map(({ label, icon }) => (
-          <InfoChip text={label} icon={icon} />
-        ))}{" "}
+          <InfoChip key={label} text={label} icon={icon} />
+        ))}
       </Row>
     </Column>
-    <Column style={{ flex: 1, margin: 0 }}>
-      <Column as={"ul"}>
+    <Column className="work-column work-column-actions">
+      <Column as="ul" className="work-actions-list">
         {actionItems?.map((text) => (
-          <>
-            <Divider />
-            <li>{text}</li>
-          </>
+          <li key={text}>{text}</li>
         ))}
       </Column>
-      <Divider style={{ marginBottom: 16 }} />
+      <Divider className="work-actions-divider" />
       {link && (
-        <Button href={link.href} style={{ marginTop: "auto" }}>
+        <Button href={link.href} className="work-link">
           {link.label}
         </Button>
       )}

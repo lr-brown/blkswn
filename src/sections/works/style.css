@@ -1,0 +1,37 @@
+.works-detail {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  align-self: stretch;
+}
+
+/* Mobile: no fixed section height, so let everything size to its content. */
+@media (max-width: 720px) {
+  #works {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .works-detail {
+    flex: none;
+    align-self: stretch;
+  }
+
+  .works-detail .gallery {
+    flex: none;
+  }
+
+  .works-detail .main-image {
+    flex: none;
+    aspect-ratio: 16 / 10;
+  }
+
+  .works-detail .gallery-row.portrait {
+    flex: none;
+    height: 400px;
+  }
+
+  .works-detail .work-description {
+    flex-direction: column;
+  }
+}

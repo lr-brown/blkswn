@@ -2,6 +2,10 @@ import { Column } from "../../../../components/flex";
 import "./style.css";
 import { Fragment } from "react";
 import type { PortfolioEntry, WorkSelection } from "../..";
+import { selectionToHash } from "../../selection";
+import Description from "../description";
+import { useMediaQuery } from "../../../../useMediaQuery";
+import Gallery from "../gallery";
 
 const TimeLineNode = ({
   item,
@@ -9,7 +13,9 @@ const TimeLineNode = ({
   isExpanded,
   isSubItem,
   index,
+  href,
   onSelect,
+  isMobile,
 }: {
   item: PortfolioEntry;
   isActive: boolean;
@@ -18,7 +24,10 @@ const TimeLineNode = ({
   isSubItem?: boolean;
   /** Position within the sub-list, used to stagger the reveal. */
   index?: number;
+  /** Shareable link to this node. */
+  href: string;
   onSelect: () => void;
+  isMobile: boolean;
 }) => (
   <li
     className={`timeline-item ${isSubItem ? "sub-item" : ""}`}
@@ -28,12 +37,18 @@ const TimeLineNode = ({
         : undefined
     }
   >
-    <button
-      type="button"
+    <a
+      href={href}
       className="timeline-button"
       aria-current={isActive ? "true" : undefined}
       aria-expanded={isExpanded}
-      onClick={onSelect}
+      onClick={(e) => {
+        // Let modified clicks (new tab, copy link, etc.) behave like links.
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+          return;
+        e.preventDefault();
+        onSelect();
+      }}
     >
       <span className="dot-wrapper" aria-hidden="true">
         <span
@@ -46,7 +61,16 @@ const TimeLineNode = ({
           {item.kind === "project" ? item.projectTitle : item.companyName}
         </span>
       </Column>
-    </button>
+    </a>
+    {item.kind === "project" && isActive && isMobile ? (
+      <Column
+        style={{ marginLeft: 40, marginTop: "var(--space-2)" }}
+        className="works-detail"
+      >
+        <Gallery projectType={item.projectType} media={item.galleryMedia} />
+        <Description {...item} />
+      </Column>
+    ) : null}
   </li>
 );
 
@@ -59,6 +83,7 @@ export const TimeLine = ({
   selection: WorkSelection;
   onSelect: (selection: WorkSelection) => void;
 }) => {
+  const isMobile = useMediaQuery("(max-width: 720px)");
   return (
     <Column className="timeline">
       <div className="line" aria-hidden="true" />
@@ -69,14 +94,23 @@ export const TimeLine = ({
           return (
             <Fragment key={workIndex}>
               <TimeLineNode
+                isMobile={isMobile}
                 item={item}
+                href={selectionToHash(
+                  items,
+                  isEmployer ? { workIndex, subIndex: 0 } : { workIndex },
+                )}
                 // An employer stays highlighted while any of its projects is selected.
                 isActive={
                   isSelectedEntry &&
                   (isEmployer || selection.subIndex === undefined)
                 }
                 isExpanded={isEmployer ? isSelectedEntry : undefined}
-                onSelect={() => onSelect({ workIndex, subIndex: undefined })}
+                onSelect={() =>
+                  isEmployer
+                    ? onSelect({ workIndex, subIndex: 0 })
+                    : onSelect({ workIndex })
+                }
               />
               {isEmployer ? (
                 <li
@@ -87,10 +121,12 @@ export const TimeLine = ({
                   <ol className="timeline-subnodes">
                     {item.projects.map((subItem, subIndex) => (
                       <TimeLineNode
+                        isMobile={isMobile}
                         key={`${workIndex}-${subIndex}`}
                         item={subItem}
                         isSubItem
                         index={subIndex}
+                        href={selectionToHash(items, { workIndex, subIndex })}
                         isActive={
                           isSelectedEntry && selection.subIndex === subIndex
                         }

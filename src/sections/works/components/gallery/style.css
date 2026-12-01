@@ -16,7 +16,8 @@
   position: absolute;
   inset: 0;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border: 0;
   border-radius: var(--radius-md);
 }
 
@@ -42,8 +43,12 @@ div.other-images-row::-webkit-scrollbar {
   flex-shrink: 0;
   overflow: scroll;
   margin-top: var(--space-6);
+  .thumb {
+    height: 100%;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+  }
   .child {
-    cursor: pointer;
     height: 100%;
     object-fit: contain;
     border-radius: var(--radius-sm);
@@ -62,4 +67,29 @@ div.other-images-row::-webkit-scrollbar {
   ::-webkit-scrollbar {
     display: none; /* Chrome, Safari, and Opera */
   }
+}
+
+.embed-thumb {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2, rgba(128, 128, 128, 0.2));
+}
+
+/* Contain the video, sizing the element to the video itself so the rounded
+   corners sit on the picture rather than on an invisible letterboxed box. */
+.main-image-layer.main-video {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .main-image-layer {
+    width: 100%;
+  }
+  
 }

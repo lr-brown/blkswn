@@ -1,5 +1,6 @@
 .work-description {
   flex-shrink: 0;
+  margin-top: var(--space-6);
   h3 {
     margin: 0px;
   }
@@ -9,14 +10,16 @@
     margin: 0;
   }
 
-  ul li {
-    margin: var(--space-4) 0px;
+  /* The divider is a border so the list holds only <li> children. */
+  .work-actions-list li {
+    padding: var(--space-4) 0px;
+    border-top: 1px solid var(--dividerColor);
     display: flex;
     align-items: flex-start;
     gap: var(--space-2); /* Space between bullet and text */
   }
 
-  ul li::before {
+  .work-actions-list li::before {
     content: "•";
     color: var(--secondaryAccentColor);
     flex-shrink: 0; /* Prevents the bullet from squishing */
@@ -26,4 +29,20 @@
     margin: 0;
   }
 
+  .work-column {
+    flex: 1;
+  }
+
+  .work-column-actions {
+    margin: 0;
+  }
+
+  .work-tech-stack,
+  .work-link {
+    margin-top: auto;
+  }
+
+  .horizontal-divider.work-actions-divider {
+    margin-bottom: var(--space-4);
+  }
 }
