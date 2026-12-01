@@ -1,0 +1,17 @@
+.vinyl {
+  animation: spin 5s linear infinite;
+  /* Pausing (not removing) the animation keeps the current rotation. */
+  animation-play-state: paused;
+}
+.vinyl.playing {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
