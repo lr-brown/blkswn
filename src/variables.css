@@ -1,6 +1,9 @@
 :root {
   --backgroundColor: #121915;
-  --accentColor: #65856e;
+  /* Accent as text/graphics on the dark background (4.8:1). */
+  --accentColor: #6b8d75;
+  /* Accent as a fill behind white text (5.7:1). */
+  --accentFill: #4f6d58;
   --secondaryAccentColor: #c3d8a0;
   --white: #ffffff;
   --offWhite: #c9d8d1;
@@ -40,7 +43,7 @@
   /* Layout */
   --layout-min: 1080px;
   --layout-max: 1200px;
-  --section-min-height: 640px;
+  --section-min-height: 750px;
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

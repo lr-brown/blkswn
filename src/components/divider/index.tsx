@@ -1,6 +1,8 @@
 import "./style.css";
-import { CSSProperties } from "react";
 
-export const Divider = ({ style }: { style?: CSSProperties }) => (
-  <div className="horizontal-divider" aria-hidden="true" style={style} />
+export const Divider = ({ className }: { className?: string }) => (
+  <div
+    className={["horizontal-divider", className].filter(Boolean).join(" ")}
+    aria-hidden="true"
+  />
 );

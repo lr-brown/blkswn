@@ -12,6 +12,7 @@ type FlexProps = Omit<React.HTMLAttributes<HTMLElement>, "style"> & {
   justify?: Justify;
   wrap?: boolean;
   style?: React.CSSProperties;
+  ref?: React.Ref<HTMLElement>;
 };
 
 const ALIGN: Record<Align, string> = {

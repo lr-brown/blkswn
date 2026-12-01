@@ -1,28 +1,42 @@
-import { ICONS, getIcon } from "../../icons";
+import "./style.css";
+import { ICONS, Icon } from "../../icons";
 import { Flex } from "../flex";
 
 export const IconButton = ({
   icon,
   href,
+  size = "20px",
+  onClick,
   label,
 }: {
   icon: ICONS;
-  href: string;
+  size?: string;
+  onClick?: () => void;
+  href?: string;
   label: string;
 }) => {
-  return (
-    <li>
-      <a
-        style={{ fill: "var(--offWhite)" }}
-        href={href}
-        aria-label={label}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Flex as="span" className="icon" aria-hidden="true">
-          {getIcon(icon, "20px")}
-        </Flex>
-      </a>
-    </li>
+  return href ? (
+    <a
+      className="icon-button"
+      href={href}
+      aria-label={label}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Flex as="span" className="icon" aria-hidden="true">
+        <Icon icon={icon} size={size} />
+      </Flex>
+    </a>
+  ) : (
+    <button
+      type="button"
+      className="icon-button"
+      aria-label={label}
+      onClick={onClick}
+    >
+      <Flex as="span" className="icon" aria-hidden="true">
+        <Icon icon={icon} size={size} />
+      </Flex>
+    </button>
   );
 };

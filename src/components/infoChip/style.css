@@ -1,5 +1,5 @@
 .home-chip {
-  background-color: var(--accentColor);
+  background-color: var(--accentFill);
   color: var(--white);;
   display: flex;
   align-items: center;

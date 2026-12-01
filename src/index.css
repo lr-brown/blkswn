@@ -37,12 +37,10 @@ body {
   button {
     background: none;
     border: none;
-    border-radius: var(--radius-md);
     padding: 0;
     margin: 0;
     cursor: pointer;
     font-family: inherit;
-    font-weight: var(--weight-bold);
     color: inherit;
   }
 }
@@ -98,6 +96,37 @@ p, h1, h2, h3, h4 {
 :focus-visible {
   outline: 2px solid var(--secondaryAccentColor);
   outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  :root {
+    scroll-snap-type: none;
+  }
+  #root {
+    min-width: unset;
+    max-width: unset;
+  }
+  body {
+  section {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    padding: var(--space-16) var(--space-3) var(--space-6) var(--space-3);
+    height: unset;
+    min-width: unset;
+    max-width: unset;
+  }
+}
+  h1 {
+    font-size: 1rem;
+  }
+}
+
+/* Sections are at least --section-min-height (640px) tall, so on shorter
+   viewports they overflow and snapping fights the user's scrolling.
+   Custom properties can't be used in media queries, hence the literal. */
+@media (max-height: 700px) {
+  :root {
+    scroll-snap-type: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

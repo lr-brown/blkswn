@@ -1,17 +1,24 @@
 import "./style.css";
-import { AnchorHTMLAttributes, CSSProperties, ReactNode } from "react";
+import { HTMLAttributes, ReactNode } from "react";
 
 export const Button = ({
   href,
   children,
-  style,
+  className,
+  onClick,
   ...rest
 }: {
   href?: string;
   children: ReactNode;
-  style?: CSSProperties;
-} & AnchorHTMLAttributes<HTMLAnchorElement>) => (
-  <a className="button" href={href} style={style} {...rest}>
-    {children}
-  </a>
-);
+} & HTMLAttributes<HTMLElement>) => {
+  const classes = ["button", className].filter(Boolean).join(" ");
+  return href ? (
+    <a className={classes} href={href} {...rest}>
+      {children}
+    </a>
+  ) : (
+    <button type="button" className={classes} onClick={onClick} {...rest}>
+      {children}
+    </button>
+  );
+};
