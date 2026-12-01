@@ -14,8 +14,12 @@ const TECH = {
 
 export const EXPERIENCE: { period: string; company: string; role: string }[] = [
   { period: "2023 - 2026", company: "Squarespace", role: "Product Engineer" },
-  { period: "2021 - 2023", company: "Wesleyan University", role: "Research Assistant, Privacy Tech Lab" },
-]
+  {
+    period: "2021 - 2023",
+    company: "Wesleyan University",
+    role: "Research Assistant, Privacy Tech Lab",
+  },
+];
 
 // Most recent first (drives the timeline).
 export const WORKS: PortfolioEntry[] = [
@@ -92,7 +96,10 @@ export const WORKS: PortfolioEntry[] = [
         ],
         techStack: [],
         galleryMedia: [
-          { type: 'video', src: 'https://res.cloudinary.com/ewatu3u9/video/upload/f_auto,q_auto/custom_dropdowns' }
+          {
+            type: "video",
+            src: "https://res.cloudinary.com/ewatu3u9/video/upload/f_auto,q_auto/custom_dropdowns",
+          },
         ],
         projectType: "desktop",
       },

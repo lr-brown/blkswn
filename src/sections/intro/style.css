@@ -53,8 +53,8 @@
   transform-origin: 25% 120%;
   transition:
     opacity var(--dur-fast) var(--ease),
-    /* overshoot gives a little bouncy pop */
-    transform var(--dur) cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* overshoot gives a little bouncy pop */ transform var(--dur)
+      cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Rounded tail pointing down at the dog */
   &::after {
@@ -107,11 +107,10 @@
 }
 
 @media (max-width: 720px) {
-
-  .intro{
+  .intro {
     flex-direction: column;
   }
-    .intro-portrait {
+  .intro-portrait {
     width: 65vw;
   }
 }

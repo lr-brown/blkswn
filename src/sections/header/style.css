@@ -94,7 +94,7 @@ header {
     &.active {
       color: var(--accentColor);
     }
-    
+
     &:hover {
       transform: scale(1.1);
     }

@@ -8,7 +8,7 @@
 }
 
 @media (max-width: 720px) {
-  .timeline{
+  .timeline {
     max-width: unset;
   }
 }
@@ -82,7 +82,7 @@
   }
 
   .dot-wrapper {
-  flex-shrink: 0;
+    flex-shrink: 0;
     position: relative;
     margin-left: var(--space-6);
 

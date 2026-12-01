@@ -54,7 +54,6 @@ const resolveSelection = (
 };
 
 const WorksView = () => {
-
   const isMobile = useMediaQuery("(max-width: 720px)");
   const [selection, setSelection] = useState<WorkSelection>(
     () =>

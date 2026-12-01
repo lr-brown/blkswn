@@ -45,7 +45,11 @@ body {
   }
 }
 
-p, h1, h2, h3, h4 {
+p,
+h1,
+h2,
+h3,
+h4 {
   margin: 0;
 }
 
@@ -62,7 +66,7 @@ p, h1, h2, h3, h4 {
 }
 .text-title {
   font-family: var(--font-display);
-  font-size: 1.10rem;
+  font-size: 1.1rem;
   font-weight: var(--weight-semibold);
 }
 .text-lead {
@@ -106,39 +110,38 @@ p, h1, h2, h3, h4 {
     max-width: unset;
   }
   body {
-  section {
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-    padding: var(--space-16) var(--space-3) var(--space-6) var(--space-3);
-    min-width: unset;
-    max-width: unset;
-    min-height: unset;
+    section {
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      padding: var(--space-16) var(--space-3) var(--space-6) var(--space-3);
+      min-width: unset;
+      max-width: unset;
+      min-height: unset;
+    }
   }
-}
   h1 {
     font-size: 1rem;
   }
 
-.text-display {
-  font-size: 3.25rem;
+  .text-display {
+    font-size: 3.25rem;
     line-height: 3rem;
-
-}
-.text-heading {
-  font-size: 2.5rem;
-}
-.text-title {
-  font-size: 1.10rem;
-}
-.text-lead {
-  font-size: 1.25rem;
-}
-.text-caption {
-  font-size: 0.75rem;
-}
-.text-label {
-  font-size: 0.875rem;
-}
+  }
+  .text-heading {
+    font-size: 2.5rem;
+  }
+  .text-title {
+    font-size: 1.1rem;
+  }
+  .text-lead {
+    font-size: 1.25rem;
+  }
+  .text-caption {
+    font-size: 0.75rem;
+  }
+  .text-label {
+    font-size: 0.875rem;
+  }
 }
 
 /* Sections are at least --section-min-height (640px) tall, so on shorter

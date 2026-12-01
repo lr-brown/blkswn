@@ -2,8 +2,10 @@
   margin-left: auto;
   border-radius: var(--radius-pill);
   padding: var(--space-2) var(--space-8);
-  transition: transform var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
   text-decoration: none;
   font-weight: var(--weight-medium);
   color: var(--secondaryAccentColor);

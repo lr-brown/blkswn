@@ -1,6 +1,6 @@
 .home-chip {
   background-color: var(--accentFill);
-  color: var(--white);;
+  color: var(--white);
   display: flex;
   align-items: center;
   padding: var(--space-1) var(--space-2);

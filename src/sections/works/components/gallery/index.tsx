@@ -23,7 +23,7 @@ const MediaLayer = ({
     <iframe
       className={className}
       src={media.src}
-      title={hidden ? undefined : alt}
+      title={alt}
       aria-hidden={hidden}
       allow="autoplay; fullscreen; picture-in-picture"
       allowFullScreen
@@ -33,7 +33,7 @@ const MediaLayer = ({
     <video
       className={`${className} main-video`}
       src={media.src}
-      aria-label={hidden ? undefined : alt}
+      aria-label={alt}
       aria-hidden={hidden}
       preload="metadata"
       autoPlay
