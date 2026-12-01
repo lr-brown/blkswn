@@ -6,7 +6,6 @@ header {
   padding: var(--space-3);
   align-items: center;
   height: 45px;
-  z-index: 1;
   justify-content: space-between;
   transition:
     margin var(--dur) var(--ease),

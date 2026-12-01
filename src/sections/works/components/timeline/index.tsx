@@ -1,11 +1,70 @@
 import { Column } from "../../../../components/flex";
 import "./style.css";
-import { Fragment } from "react";
-import type { PortfolioEntry, WorkSelection } from "../..";
+import { Fragment, useEffect, useState } from "react";
+import type { PortfolioEntry, PortfolioProject, WorkSelection } from "../..";
 import { selectionToHash } from "../../selection";
 import Description from "../description";
 import { useMediaQuery } from "../../../../useMediaQuery";
 import Gallery from "../gallery";
+
+/**
+ * Mobile detail that expands and collapses inline. It stays mounted until the
+ * collapse transition ends so the height can animate both ways.
+ */
+const MobileDetail = ({
+  item,
+  open,
+}: {
+  item: PortfolioProject;
+  open: boolean;
+}) => {
+  const [mounted, setMounted] = useState(open);
+  const [shown, setShown] = useState(open);
+
+  useEffect(() => {
+    if (!open) {
+      setShown(false);
+      return;
+    }
+    setMounted(true);
+    // Wait a frame so the collapsed state paints before expanding.
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setShown(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [open]);
+
+  if (!mounted) return null;
+  return (
+    <div
+      className={`mobile-detail ${shown ? "open" : ""}`}
+      inert={!open}
+      onTransitionEnd={(e) => {
+        if (
+          !open &&
+          e.target === e.currentTarget &&
+          e.propertyName === "grid-template-rows"
+        ) {
+          setMounted(false);
+        }
+      }}
+    >
+      <div className="mobile-detail-inner">
+        <Column
+          style={{ marginLeft: 40, marginTop: "var(--space-2)" }}
+          className="works-detail"
+        >
+          <Gallery projectType={item.projectType} media={item.galleryMedia} />
+          <Description {...item} />
+        </Column>
+      </div>
+    </div>
+  );
+};
 
 const TimeLineNode = ({
   item,
@@ -62,14 +121,8 @@ const TimeLineNode = ({
         </span>
       </Column>
     </a>
-    {item.kind === "project" && isActive && isMobile ? (
-      <Column
-        style={{ marginLeft: 40, marginTop: "var(--space-2)" }}
-        className="works-detail"
-      >
-        <Gallery projectType={item.projectType} media={item.galleryMedia} />
-        <Description {...item} />
-      </Column>
+    {item.kind === "project" && isMobile ? (
+      <MobileDetail item={item} open={isActive} />
     ) : null}
   </li>
 );

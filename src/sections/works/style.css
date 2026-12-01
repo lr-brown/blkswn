@@ -36,11 +36,15 @@
   }
 }
 
+/* Opacity finishes sooner than the rise so content reads as present quickly.
+   Reduced motion is handled globally in index.css. */
 .works-detail > .gallery,
 .works-detail .work-column,
 .works-detail .work-tech-stack {
-  --base: 60ms;
-  animation: works-rise var(--dur-gallery) var(--ease) both;
+  --base: 40ms;
+  animation:
+    works-fade var(--dur-switch-fade) ease-out both,
+    works-rise var(--dur-switch) var(--ease-out-quart) both;
 }
 
 .works-detail .work-column {
@@ -55,13 +59,14 @@
   animation-delay: calc(var(--base) * 3);
 }
 
-@keyframes works-rise {
+@keyframes works-fade {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+}
+
+@keyframes works-rise {
+  from {
+    transform: translateY(8px);
   }
 }

@@ -150,6 +150,26 @@
   overflow-wrap: anywhere;
 }
 
+/* Mobile: the open project's detail grows and shrinks in place. */
+.mobile-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+
+  &.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+.mobile-detail-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .timeline-subgroup,
   .sub-item {
