@@ -58,38 +58,40 @@ const Header = () => {
   return (
     <>
       <div ref={sentinel} className="header-sentinel" aria-hidden="true" />
-      <header className={scrolled ? "scrolled" : ""}>
-        <h1 className="header-title text-pixel">
-          <a href="#main-content" className="header-title-link">
-            <span className="sr-only">Logan Brown</span>
-            <span aria-hidden="true">
-              {"<"}
-              <CollapsibleWord word="Logan" />
-              {scrolled ? "" : " "}
-              <CollapsibleWord word="Brown" />
-              {">"}
-            </span>
-          </a>
-        </h1>
-        <Row
-          as="nav"
-          align="center"
-          justify="evenly"
-          gap={20}
-          className="nav-items"
-          aria-label="Primary"
-        >
-          {NAV_ITEMS.map(({ id, label }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={activeId === id ? "active" : ""}
-              aria-current={activeId === id ? "location" : undefined}
-            >
-              {label}
+      <header>
+        <div className={`header-content ${scrolled ? "scrolled" : ""}`}>
+          <h1 className="header-title text-pixel">
+            <a href="#main-content" className="header-title-link">
+              <span className="sr-only">Logan Brown</span>
+              <span aria-hidden="true">
+                {"<"}
+                <CollapsibleWord word="Logan" />
+                {scrolled ? "" : " "}
+                <CollapsibleWord word="Brown" />
+                {">"}
+              </span>
             </a>
-          ))}
-        </Row>
+          </h1>
+          <Row
+            as="nav"
+            align="center"
+            justify="evenly"
+            gap={20}
+            className="nav-items"
+            aria-label="Primary"
+          >
+            {NAV_ITEMS.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={activeId === id ? "active" : ""}
+                aria-current={activeId === id ? "location" : undefined}
+              >
+                {label}
+              </a>
+            ))}
+          </Row>
+        </div>
       </header>
     </>
   );

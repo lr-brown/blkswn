@@ -13,7 +13,6 @@
 }
 
 #root {
-  min-width: var(--layout-min);
   max-width: var(--layout-max);
   color: var(--primaryTextColor);
   font-family: var(--font-body);
@@ -101,7 +100,7 @@ h4 {
   outline: 2px solid var(--secondaryAccentColor);
   outline-offset: 2px;
 }
-@media (max-width: 720px) {
+@media (max-width: 1023px) {
   :root {
     scroll-snap-type: none;
   }

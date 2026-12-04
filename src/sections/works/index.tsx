@@ -54,7 +54,7 @@ const resolveSelection = (
 };
 
 const WorksView = () => {
-  const isMobile = useMediaQuery("(max-width: 720px)");
+  const isNotDesktop = useMediaQuery("(max-width: 1023px)");
   const [selection, setSelection] = useState<WorkSelection>(
     () =>
       hashToSelection(WORKS, window.location.hash) ?? {
@@ -104,8 +104,12 @@ const WorksView = () => {
         My work
       </h2>
       <TimeLine items={WORKS} selection={selection} onSelect={handleSelect} />
-      {!isMobile ? (
-        <Column className="works-detail" key={activeProject.projectTitle}>
+      {!isNotDesktop ? (
+        <Column
+          className="works-detail"
+          justify="center"
+          key={activeProject.projectTitle}
+        >
           <Gallery
             projectType={activeProject.projectType}
             media={activeProject.galleryMedia}

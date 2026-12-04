@@ -74,7 +74,7 @@ const TimeLineNode = ({
   index,
   href,
   onSelect,
-  isMobile,
+  isNotDesktop,
 }: {
   item: PortfolioEntry;
   isActive: boolean;
@@ -86,7 +86,7 @@ const TimeLineNode = ({
   /** Shareable link to this node. */
   href: string;
   onSelect: () => void;
-  isMobile: boolean;
+  isNotDesktop: boolean;
 }) => (
   <li
     className={`timeline-item ${isSubItem ? "sub-item" : ""}`}
@@ -121,7 +121,7 @@ const TimeLineNode = ({
         </span>
       </Column>
     </a>
-    {item.kind === "project" && isMobile ? (
+    {item.kind === "project" && isNotDesktop ? (
       <MobileDetail item={item} open={isActive} />
     ) : null}
   </li>
@@ -136,7 +136,7 @@ export const TimeLine = ({
   selection: WorkSelection;
   onSelect: (selection: WorkSelection) => void;
 }) => {
-  const isMobile = useMediaQuery("(max-width: 720px)");
+  const isNotDesktop = useMediaQuery("(max-width: 1023px)");
   return (
     <Column className="timeline">
       <div className="line" aria-hidden="true" />
@@ -147,7 +147,7 @@ export const TimeLine = ({
           return (
             <Fragment key={workIndex}>
               <TimeLineNode
-                isMobile={isMobile}
+                isNotDesktop={isNotDesktop}
                 item={item}
                 href={selectionToHash(
                   items,
@@ -174,7 +174,7 @@ export const TimeLine = ({
                   <ol className="timeline-subnodes">
                     {item.projects.map((subItem, subIndex) => (
                       <TimeLineNode
-                        isMobile={isMobile}
+                        isNotDesktop={isNotDesktop}
                         key={`${workIndex}-${subIndex}`}
                         item={subItem}
                         isSubItem

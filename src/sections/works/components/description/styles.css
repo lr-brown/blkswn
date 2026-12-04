@@ -1,3 +1,9 @@
+  @media (max-width: 1023px) {
+    .work-column {
+    min-width: unset !important;
+  }
+  }
+
 .work-description {
   flex-shrink: 0;
   margin-top: var(--space-6);
@@ -29,8 +35,11 @@
     margin: 0;
   }
 
+
+
   .work-column {
     flex: 1;
+    min-width: 400px;
   }
 
   .work-column-actions {
@@ -39,7 +48,7 @@
 
   .work-tech-stack,
   .work-link {
-    margin-top: auto;
+    margin-top: var(--space-3);
   }
 
   .horizontal-divider.work-actions-divider {

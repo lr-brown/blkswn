@@ -1,7 +1,6 @@
 import "./styles.css";
 import { Column, Row } from "../../../../components/flex";
 import { Button } from "../../../../components/button";
-import { Divider } from "../../../../components/divider";
 import { InfoChip } from "../../../../components/infoChip";
 import { PortfolioProject } from "../..";
 
@@ -12,36 +11,43 @@ const Description = ({
   techStack,
   link,
 }: PortfolioProject) => (
-  <Row className="work-description" gap={12}>
-    <Column gap={8} className="work-column">
-      <h3 className="text-heading">{projectTitle}</h3>
-      <p>{description}</p>
-      <Row
-        as="ul"
-        gap={8}
-        wrap
-        className="work-tech-stack"
-        aria-label="Tech stack"
-      >
-        {techStack?.map(({ label, icon }) => (
-          <InfoChip key={label} text={label} icon={icon} />
-        ))}
-      </Row>
-    </Column>
-    <Column className="work-column work-column-actions">
-      <Column as="ul" className="work-actions-list">
-        {actionItems?.map((text) => (
-          <li key={text}>{text}</li>
-        ))}
+  <>
+    <Row
+      className="work-description"
+      justify="between"
+      align="center"
+      gap={12}
+      wrap
+    >
+      <Column gap={8} className="work-column">
+        <h3 className="text-heading">{projectTitle}</h3>
+        <p>{description}</p>
+        <Row
+          as="ul"
+          gap={8}
+          wrap
+          className="work-tech-stack"
+          aria-label="Tech stack"
+        >
+          {techStack?.map(({ label, icon }) => (
+            <InfoChip key={label} text={label} icon={icon} />
+          ))}
+        </Row>
       </Column>
-      <Divider className="work-actions-divider" />
-      {link && (
-        <Button href={link.href} className="work-link">
-          {link.label}
-        </Button>
-      )}
-    </Column>
-  </Row>
+      <Column className="work-column work-column-actions">
+        <Column as="ul" className="work-actions-list">
+          {actionItems?.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </Column>
+      </Column>
+    </Row>
+    {link && (
+      <Button href={link.href} className="work-link">
+        {link.label}
+      </Button>
+    )}
+  </>
 );
 
 export default Description;

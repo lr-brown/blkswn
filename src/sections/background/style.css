@@ -1,4 +1,4 @@
-@media (max-width: 720px) {
+@media (max-width: 1023px) {
   .background {
     flex-direction: column;
   }
@@ -6,6 +6,7 @@
 
 .background-content {
   flex: 1;
+  max-width: 750px;
 }
 
 .background-heading {

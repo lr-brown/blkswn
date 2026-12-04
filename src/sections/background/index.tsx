@@ -9,6 +9,7 @@ const BackgroundView = () => {
       gap={64}
       as="section"
       align="center"
+      justify="center"
       id="experience"
       className="background"
       aria-labelledby="background-heading"
