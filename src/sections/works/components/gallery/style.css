@@ -4,25 +4,34 @@
   flex-direction: column;
 }
 
-.main-image {
-  min-height: 0;
-  position: relative;
-  align-items: end;
-  display: flex;
-}
-
 .main-image-layer {
   max-width: 100%;
   max-height: 100%;
   width: auto;
-  height: auto;  object-fit: contain;
+  height: auto;
+  object-fit: contain;
   border: 0;
+  min-height: 0;
   border-radius: var(--radius-md);
+  aspect-ratio: var(--media-aspect-ratio, auto);
 }
 
 .main-image-layer.fade-in {
-  position: absolute;
   animation: gallery-fade-in var(--dur-gallery) var(--ease) both;
+}
+
+.main-image-layer.fade-out {
+  animation: gallery-fade-out var(--dur-gallery) var(--ease) both;
+  pointer-events: none;
+}
+
+@keyframes gallery-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes gallery-fade-in {
@@ -41,7 +50,8 @@ div.other-images-row::-webkit-scrollbar {
 .gallery-row {
   height: 75px;
   flex-shrink: 0;
-  overflow: scroll;
+  overflow-x: scroll;
+  overflow-y: hidden;
   margin-top: var(--space-6);
   .thumb {
     height: 100%;

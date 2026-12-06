@@ -58,7 +58,12 @@ const MobileDetail = ({
           style={{ marginLeft: 40, marginTop: "var(--space-2)" }}
           className="works-detail"
         >
-          <Gallery projectType={item.projectType} media={item.galleryMedia} />
+          <Gallery
+            projectType={item.projectType}
+            media={item.galleryMedia.filter(
+              (mediaItem) => !mediaItem.desktopOnly,
+            )}
+          />
           <Description {...item} />
         </Column>
       </div>

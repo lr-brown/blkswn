@@ -6,10 +6,10 @@ import { PortfolioProject } from "../..";
 
 const Description = ({
   projectTitle,
-  description,
   actionItems,
   techStack,
   link,
+  excerpt,
 }: PortfolioProject) => (
   <>
     <Row
@@ -21,7 +21,7 @@ const Description = ({
     >
       <Column gap={8} className="work-column">
         <h3 className="text-heading">{projectTitle}</h3>
-        <p>{description}</p>
+        <p>{excerpt}</p>
         <Row
           as="ul"
           gap={8}

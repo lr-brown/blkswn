@@ -9,16 +9,19 @@ import { WORKS } from "../../assets";
 import { hashToSelection, selectionToHash } from "./selection";
 import { useMediaQuery } from "../../useMediaQuery";
 
-export type GalleryMedia = { type: "image" | "video"; src: string };
+export type GalleryMedia = {
+  type: "image" | "video" | "embed";
+  src: string;
+  aspectRatio?: string;
+  desktopOnly?: boolean;
+};
 
 /** What you have today, with a few additions the mockups need. */
 export type PortfolioProject = {
   kind: "project";
   projectTitle: string;
   period: string;
-  /** One line, no wrapping: what the product does, who uses it and what you owned. */
-  excerpt?: string;
-  description?: string;
+  excerpt: string;
   actionItems?: string[];
   techStack?: { label: string; icon: ICONS }[];
   link?: { label: string; href: string };

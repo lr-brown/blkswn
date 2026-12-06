@@ -1,83 +1,72 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import "./style.css";
 import { Row } from "../../../../components/flex";
 import { GalleryMedia } from "../..";
 
-/** Hosted players (e.g. Cloudinary) are pages, not files, so they need an iframe. */
-const isEmbed = (src: string) => /^https?:\/\/player\./.test(src);
-
-const MediaLayer = ({
-  media,
-  className,
-  alt,
-  hidden,
-  onAnimationEnd,
+const FlexibleMedia = ({
+  className = "main-image-layer",
+  selectedIndex,
+  allMedia,
 }: {
-  media: GalleryMedia;
-  className: string;
-  alt: string;
-  hidden?: boolean;
-  onAnimationEnd?: () => void;
-}) =>
-  media.type === "video" && isEmbed(media.src) ? (
+  allMedia: GalleryMedia[];
+  className?: string;
+  selectedIndex: number;
+}) => {
+  // What is actually mounted. Lags behind selectedIndex while the old media fades out.
+  const [shownIndex, setShownIndex] = useState(selectedIndex);
+  const shown = allMedia[shownIndex] ? shownIndex : selectedIndex;
+  const fadingOut = shown !== selectedIndex;
+  const selectedMedia = allMedia[shown];
+  const classNameWithFade = `${className} ${fadingOut ? "fade-out" : "fade-in"}`;
+  const alt = `Screenshot ${shown + 1} of ${allMedia.length}`;
+  const style = useMemo(() => {
+    return {
+      "--media-aspect-ratio": selectedMedia.aspectRatio ?? "auto",
+    } as React.CSSProperties;
+  }, [selectedMedia.aspectRatio]);
+
+  const onAnimationEndInternal = useCallback(() => {
+    if (fadingOut) {
+      setShownIndex(selectedIndex);
+    }
+  }, [fadingOut, selectedIndex]);
+
+  const sharedProps = useMemo(
+    () => ({
+      className: classNameWithFade,
+      onAnimationEnd: onAnimationEndInternal,
+      style,
+      src: selectedMedia.src,
+      key: shown,
+    }),
+    [
+      classNameWithFade,
+      onAnimationEndInternal,
+      selectedMedia.src,
+      shown,
+      style,
+    ],
+  );
+
+  return selectedMedia.type === "embed" ? (
     <iframe
-      className={className}
-      src={media.src}
+      {...sharedProps}
       title={alt}
-      aria-hidden={hidden}
       allow="autoplay; fullscreen; picture-in-picture"
       allowFullScreen
-      onAnimationEnd={onAnimationEnd}
     />
-  ) : media.type === "video" ? (
+  ) : selectedMedia.type === "video" ? (
     <video
-      className={`${className} main-video`}
-      src={media.src}
+      {...sharedProps}
       aria-label={alt}
-      aria-hidden={hidden}
       preload="metadata"
       autoPlay
       loop
       muted
       playsInline
-      onAnimationEnd={onAnimationEnd}
     />
   ) : (
-    <img
-      className={className}
-      src={media.src}
-      alt={hidden ? "" : alt}
-      aria-hidden={hidden}
-      onAnimationEnd={onAnimationEnd}
-    />
-  );
-
-const CrossFadeImagePreview = ({
-  media,
-  selectedIndex,
-}: {
-  media: GalleryMedia[];
-  selectedIndex: number;
-}) => {
-  // The layer underneath, visible while the new one fades in.
-  const [underlayIndex, setUnderlayIndex] = useState(selectedIndex);
-
-  return (
-    <div className="main-image">
-      <MediaLayer
-        media={media[underlayIndex] ?? media[selectedIndex]}
-        className="main-image-layer"
-        alt=""
-        hidden
-      />
-      <MediaLayer
-        key={selectedIndex}
-        media={media[selectedIndex]}
-        className="main-image-layer fade-in"
-        alt={`Project media ${selectedIndex + 1} of ${media.length}`}
-        onAnimationEnd={() => setUnderlayIndex(selectedIndex)}
-      />
-    </div>
+    <img {...sharedProps} alt={alt} />
   );
 };
 
@@ -90,7 +79,7 @@ const Thumb = ({
   index: number;
   total: number;
 }) =>
-  item.type === "video" && isEmbed(item.src) ? (
+  item.type === "embed" ? (
     <div
       className="child embed-thumb"
       aria-label={`Video ${index + 1} of ${total}`}
@@ -134,7 +123,7 @@ const Gallery = ({
   return (
     <div className="gallery">
       {projectType === "desktop" && media.length > 0 && (
-        <CrossFadeImagePreview media={media} selectedIndex={safeIndex} />
+        <FlexibleMedia allMedia={media} selectedIndex={safeIndex} />
       )}
       {media.length > 1 ? (
         <Row
