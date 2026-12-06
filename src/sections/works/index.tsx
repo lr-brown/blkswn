@@ -23,7 +23,6 @@ export type PortfolioProject = {
   period: string;
   excerpt: string;
   actionItems?: string[];
-  techStack?: { label: string; icon: ICONS }[];
   link?: { label: string; href: string };
   galleryMedia: GalleryMedia[];
   projectType: "mobile" | "desktop";

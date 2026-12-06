@@ -1,17 +1,19 @@
 .button {
-  margin-left: auto;
+  display: flex;
+  align-items: center;
   border-radius: var(--radius-pill);
-  padding: var(--space-2) var(--space-8);
+  padding: 0 var(--space-8);
   transition:
     transform var(--dur-fast) var(--ease),
     color var(--dur-fast) var(--ease),
     background var(--dur-fast) var(--ease);
   text-decoration: none;
   font-weight: var(--weight-medium);
-  color: var(--secondaryAccentColor);
-  border: var(--secondaryAccentColor) 1px solid;
+  color: var(--offWhite);
+  border: var(--offWhite) 1px solid;
   text-wrap: nowrap;
-  height: min-content;
+  height: 2.5rem;
+  width: min-content;
   &:hover {
     background: var(--secondaryAccentColor);
     color: var(--backgroundColor);

@@ -1,17 +1,6 @@
 import type { PortfolioEntry } from "./sections/works";
 import { ICONS } from "./icons";
 
-const TECH = {
-  react: { label: "React", icon: ICONS.REACT },
-  flutter: { label: "Flutter", icon: ICONS.FLUTTER },
-  figma: { label: "Figma", icon: ICONS.FIGMA },
-  css: { label: "CSS", icon: ICONS.CSS },
-  html: { label: "HTML", icon: ICONS.HTML },
-  django: { label: "Django", icon: ICONS.DJANGO },
-  unity: { label: "Unity", icon: ICONS.UNITY },
-  typescript: { label: "TypeScript", icon: ICONS.TYPESCRIPT },
-};
-
 export const EXPERIENCE: { period: string; company: string; role: string }[] = [
   { period: "2023 - 2026", company: "Squarespace", role: "Product Engineer" },
   {
@@ -43,7 +32,6 @@ export const WORKS: PortfolioEntry[] = [
           "Built advanced gap control and direct child resizing",
           "Partnered with a product manager and designers from concept to launch",
         ],
-        techStack: [],
         link: {
           label: "Learn more",
           href: "https://support.squarespace.com/hc/en-us/articles/46663474488205-Create-multi-block-layouts-with-Stacks",
@@ -62,7 +50,6 @@ export const WORKS: PortfolioEntry[] = [
           "Gave users quick, accessible access to every block in a section",
           "Reached 211K accounts per month with ~880K monthly interactions",
         ],
-        techStack: [],
         galleryMedia: [],
         projectType: "desktop",
       },
@@ -72,7 +59,6 @@ export const WORKS: PortfolioEntry[] = [
         excerpt:
           "Built block visibility controls so editor users can hide and show blocks per breakpoint.",
         period: "2025",
-        techStack: [],
         galleryMedia: [],
         projectType: "desktop",
       },
@@ -86,10 +72,9 @@ export const WORKS: PortfolioEntry[] = [
           "Shipped custom dropdown icons for navigation text",
           "Made them available on millions of websites",
         ],
-        techStack: [],
         galleryMedia: [
           {
-            aspectRatio: '756/431',
+            aspectRatio: "756/431",
             type: "embed",
             src: "https://res.cloudinary.com/ewatu3u9/video/upload/f_auto,q_auto/custom_dropdowns",
           },
@@ -106,7 +91,6 @@ export const WORKS: PortfolioEntry[] = [
           "Worked closely with product designers on curated, scalable layout suggestions",
           "Contributed to a feature used ~600K times per month by 187K+ users",
         ],
-        techStack: [],
         galleryMedia: [],
         projectType: "desktop",
       },
@@ -120,7 +104,6 @@ export const WORKS: PortfolioEntry[] = [
           "Delivered the full redesign of the Link Editor",
           "Rolled it out across 18 high-traffic editing surfaces",
         ],
-        techStack: [],
         link: {
           label: "Learn more",
           href: "https://support.squarespace.com/hc/en-us/articles/206232858-Add-links-to-your-site",
@@ -140,9 +123,7 @@ export const WORKS: PortfolioEntry[] = [
       "Migrated the stack from Flutter to React Native to enable OTA updates and ease onboarding for new student developers",
       "Built weekly dining menus with every dining hall, replacing slow-to-find menus on the school website",
       "Launched SpotCheck, which notified students when a class seat opened up during drop/add",
-      "Designed features in Figma and co-created announcement flyers with designers",
     ],
-    techStack: [TECH.react, TECH.flutter, TECH.css, TECH.figma],
     galleryMedia: [
       { type: "image", src: "/images/ourcampus/1.png" },
       { type: "image", src: "/images/ourcampus/2.png" },
@@ -164,7 +145,6 @@ export const WORKS: PortfolioEntry[] = [
       "Resolved frontend issues as they came up, with weekly team check-ins",
       "Polished the layout ahead of the research paper",
     ],
-    techStack: [TECH.react, TECH.figma, TECH.css],
     link: {
       label: "View on GitHub",
       href: "https://github.com/privacy-tech-lab/privacy-pioneer",
@@ -188,15 +168,18 @@ export const WORKS: PortfolioEntry[] = [
       "Learned C# and Unity from scratch within a single semester",
       "Built a block-code framework with reusable block families and level prefabs, so new levels and functionality were quick to add",
       "Playtested with local elementary students: about 70% called it fun, and 13 of 21 5th graders rated it fun or better",
-      "Pitched a go-to-market plan to schools, with a $40k ask covering wages, marketing and software",
     ],
-    techStack: [TECH.unity],
     link: {
       label: "View on GitHub",
       href: "https://github.com/Enigma-IDEA350/enigma",
     },
     galleryMedia: [
-      { type: "embed", src: "/Enigma/index.html", aspectRatio: "16/9", desktopOnly: true },
+      {
+        type: "embed",
+        src: "/Enigma/index.html",
+        aspectRatio: "16/9",
+        desktopOnly: true,
+      },
       { type: "image", src: "/images/enigma/1.png" },
       { type: "image", src: "/images/enigma/2.png" },
       { type: "image", src: "/images/enigma/3.png" },

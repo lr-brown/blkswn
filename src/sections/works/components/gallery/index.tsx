@@ -128,7 +128,7 @@ const Gallery = ({
       {media.length > 1 ? (
         <Row
           align="center"
-          gap={24}
+          gap={12}
           className={`gallery-row ${projectType === "mobile" ? "portrait" : ""}`}
         >
           {media.map((item, index) =>

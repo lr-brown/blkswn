@@ -4,16 +4,21 @@
   flex-direction: column;
 }
 
-.main-image-layer {
+video.main-image-layer, iframe.main-image-layer {
   max-width: 100%;
-  max-height: 100%;
+  aspect-ratio: var(--media-aspect-ratio, auto);
+
+}
+
+.main-image-layer {
+  max-width: fit-content;
+  /* max-height: 100%; */
   width: auto;
   height: auto;
   object-fit: contain;
   border: 0;
   min-height: 0;
   border-radius: var(--radius-md);
-  aspect-ratio: var(--media-aspect-ratio, auto);
 }
 
 .main-image-layer.fade-in {
@@ -48,20 +53,20 @@ div.other-images-row::-webkit-scrollbar {
 }
 
 .gallery-row {
-  height: 75px;
+  height: 50px;
   flex-shrink: 0;
   overflow-x: scroll;
   overflow-y: hidden;
-  margin-top: var(--space-6);
+  margin-top: var(--space-3);
   .thumb {
     height: 100%;
     flex-shrink: 0;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
   }
   .child {
     height: 100%;
     object-fit: contain;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
   }
   &.portrait {
     flex: 1 1 0;
@@ -85,17 +90,6 @@ div.other-images-row::-webkit-scrollbar {
   display: grid;
   place-items: center;
   background: var(--surface-2, rgba(128, 128, 128, 0.2));
-}
-
-/* Contain the video, sizing the element to the video itself so the rounded
-   corners sit on the picture rather than on an invisible letterboxed box. */
-.main-image-layer.main-video {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  margin: auto;
-  object-fit: contain;
 }
 
 @media (max-width: 1023px) {

@@ -1,3 +1,13 @@
 .icon-button {
   fill: var(--offWhite);
+  width: min-content;
+
+  &:hover {
+    fill: var(--secondaryAccentColor);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
 }
+
