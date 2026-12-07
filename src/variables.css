@@ -49,7 +49,7 @@
   --dur-fast: 180ms;
   --dur: 300ms;
   --dur-slow: 500ms;
-  --dur-gallery: 500ms;
+  --dur-gallery: 300ms;
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --dur-switch: 300ms;
   --dur-switch-fade: 180ms;

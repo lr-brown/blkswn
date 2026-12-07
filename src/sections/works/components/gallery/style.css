@@ -4,15 +4,43 @@
   flex-direction: column;
 }
 
-video.main-image-layer, iframe.main-image-layer {
-  max-width: 100%;
-  aspect-ratio: var(--media-aspect-ratio, auto);
+/* The wrapper holds the ratio box: full width, height from the aspect ratio,
+   and it may shrink (min-height: 0) when the column runs out of room. The
+   iframe is absolutely positioned inside it with a definite height, so its
+   width follows from the ratio (CSS 2.1 replaced-element rule) in every
+   browser. Letting an in-flow iframe derive width from a flex-shrunk height
+   works in Chrome but falls back to 300px in Firefox. */
+.embed-frame {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: var(--media-aspect-ratio, 16 / 9);
+}
 
+.embed-frame > iframe.main-image-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: var(--media-aspect-ratio, 16 / 9);
+}
+
+.main-image-layer {
+  display: block;
+  max-width: none;
+  max-height: none;
+  width: min(100cqw, calc(100cqh * var(--media-ratio, 1.7778)));
+  height: auto;
+  aspect-ratio: var(--media-aspect-ratio, 16 / 9);
 }
 
 .main-image-layer {
   max-width: fit-content;
-  /* max-height: 100%; */
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -53,15 +81,20 @@ div.other-images-row::-webkit-scrollbar {
 }
 
 .gallery-row {
-  height: 50px;
   flex-shrink: 0;
   overflow-x: scroll;
-  overflow-y: hidden;
-  margin-top: var(--space-3);
+  /* room for the selected thumb's outline (2px + 2px offset), which the
+     scroll container would otherwise clip */
+  padding: 4px;
+  margin: calc(var(--space-3) - 4px) -4px -4px;
   .thumb {
-    height: 100%;
+    height: 50px;
     flex-shrink: 0;
     border-radius: var(--radius-md);
+    &[aria-pressed="true"] {
+      outline: 2px solid var(--secondaryAccentColor);
+      outline-offset: 2px;
+    }
   }
   .child {
     height: 100%;
@@ -90,6 +123,16 @@ div.other-images-row::-webkit-scrollbar {
   display: grid;
   place-items: center;
   background: var(--surface-2, rgba(128, 128, 128, 0.2));
+  .play-icon {
+    z-index: 2;
+    background: #00000058;
+    width: 30px;
+    height: 30px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;  
+  }
 }
 
 @media (max-width: 1023px) {

@@ -4,7 +4,6 @@ import { Column, Row } from "../../components/flex";
 import { TimeLine } from "./components/timeline";
 import Gallery from "./components/gallery";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ICONS } from "../../icons";
 import { WORKS } from "../../assets";
 import { hashToSelection, selectionToHash } from "./selection";
 import { useMediaQuery } from "../../useMediaQuery";
@@ -12,6 +11,7 @@ import { useMediaQuery } from "../../useMediaQuery";
 export type GalleryMedia = {
   type: "image" | "video" | "embed";
   src: string;
+  thumbnailSrc?: string;
   aspectRatio?: string;
   desktopOnly?: boolean;
 };
@@ -32,9 +32,6 @@ export type EmployerChapter = {
   kind: "employer";
   companyName: string;
   period: string;
-  role: string;
-  logo: ICONS;
-  description?: string;
   projects: PortfolioProject[];
 };
 

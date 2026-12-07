@@ -22,6 +22,13 @@ const FlexibleMedia = ({
   const style = useMemo(() => {
     return {
       "--media-aspect-ratio": selectedMedia.aspectRatio ?? "auto",
+      // Numeric form ("16/9" -> 1.777) so CSS can do math with it.
+      "--media-ratio": (() => {
+        const [w, h] = (selectedMedia.aspectRatio ?? "16/9")
+          .split("/")
+          .map(Number);
+        return w && h ? w / h : 16 / 9;
+      })(),
     } as React.CSSProperties;
   }, [selectedMedia.aspectRatio]);
 
@@ -49,21 +56,24 @@ const FlexibleMedia = ({
   );
 
   return selectedMedia.type === "embed" ? (
-    <iframe
-      {...sharedProps}
-      title={alt}
-      allow="autoplay; fullscreen; picture-in-picture"
-      allowFullScreen
-    />
+    <div className="embed-frame" style={style}>
+      <iframe
+        {...sharedProps}
+        title={alt}
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
   ) : selectedMedia.type === "video" ? (
     <video
       {...sharedProps}
       aria-label={alt}
       preload="metadata"
-      autoPlay
+      controls
       loop
       muted
       playsInline
+      disablePictureInPicture
     />
   ) : (
     <img {...sharedProps} alt={alt} />
@@ -79,24 +89,22 @@ const Thumb = ({
   index: number;
   total: number;
 }) =>
-  item.type === "embed" ? (
+  item.type === "embed" || item.type === "video" ? (
     <div
+      style={{ position: "relative" }}
       className="child embed-thumb"
       aria-label={`Video ${index + 1} of ${total}`}
     >
-      ▶
+      <span className="play-icon">{"▶"}</span>
+      {item.thumbnailSrc && (
+        <img
+          style={{ position: "absolute" }}
+          className="child"
+          src={item.thumbnailSrc}
+          alt={`Screenshot ${index + 1} of ${total}`}
+        />
+      )}
     </div>
-  ) : item.type === "video" ? (
-    <video
-      className="child"
-      src={item.src}
-      aria-label={`Video ${index + 1} of ${total}`}
-      preload="metadata"
-      autoPlay
-      loop
-      muted
-      playsInline
-    />
   ) : (
     <img
       className="child"
