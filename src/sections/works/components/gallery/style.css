@@ -4,6 +4,13 @@
   flex-direction: column;
 }
 
+/* The portrait row sizes itself from the space the gallery has (flex: 1 1 0),
+   so the gallery must take the column's remaining height. Otherwise it
+   collapses to its padding and the images render 0px tall. */
+.gallery:has(> .gallery-row.portrait) {
+  flex: 1 1 0;
+}
+
 /* The wrapper holds the ratio box: full width, height from the aspect ratio,
    and it may shrink (min-height: 0) when the column runs out of room. The
    iframe is absolutely positioned inside it with a definite height, so its

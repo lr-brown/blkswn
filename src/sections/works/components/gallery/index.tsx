@@ -108,12 +108,18 @@ const Thumb = ({
   item,
   index,
   total,
+  lazy,
 }: {
   item: GalleryMedia;
   index: number;
   total: number;
-}) =>
-  item.type === "embed" || item.type === "video" ? (
+  /** Only safe when the thumb has a size before it loads (see Gallery). */
+  lazy?: boolean;
+}) => {
+  const loadingProps = lazy
+    ? ({ loading: "lazy", decoding: "async" } as const)
+    : undefined;
+  return item.type === "embed" || item.type === "video" ? (
     <div
       style={{ position: "relative" }}
       className="child embed-thumb"
@@ -125,8 +131,7 @@ const Thumb = ({
           style={{ position: "absolute" }}
           className="child"
           src={item.thumbnailSrc}
-          loading="lazy"
-          decoding="async"
+          {...loadingProps}
           alt={`Screenshot ${index + 1} of ${total}`}
         />
       )}
@@ -135,12 +140,12 @@ const Thumb = ({
     <img
       className="child"
       src={item.src}
-      loading="lazy"
-      decoding="async"
+      {...loadingProps}
       style={item.aspectRatio ? { aspectRatio: item.aspectRatio } : undefined}
       alt={`Screenshot ${index + 1} of ${total}`}
     />
   );
+};
 
 const Gallery = ({
   projectType,
@@ -177,7 +182,7 @@ const Gallery = ({
                 aria-pressed={index === safeIndex}
                 onClick={() => handleChangeMainImage(index)}
               >
-                <Thumb item={item} index={index} total={media.length} />
+                <Thumb item={item} index={index} total={media.length} lazy />
               </button>
             ) : (
               <Thumb
