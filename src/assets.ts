@@ -1,11 +1,5 @@
 import type { PortfolioEntry } from "./sections/works";
 
-const CLOUDINARY_BASE = "https://res.cloudinary.com/ewatu3u9/video/upload";
-const cloudVideo = (id: string) =>
-  `${CLOUDINARY_BASE}/f_auto,q_auto/${id}.mp4`;
-const cloudThumb = (id: string) =>
-  `${CLOUDINARY_BASE}/f_auto,q_auto,w_240/${id}.jpg`;
-
 export const EXPERIENCE: { period: string; company: string; role: string }[] = [
   { period: "2023 - 2026", company: "Squarespace", role: "Product Engineer" },
   {
@@ -26,7 +20,7 @@ export const WORKS: PortfolioEntry[] = [
         kind: "project",
         projectTitle: "Stacks",
         excerpt:
-          "I was a part of the team that launched Stacks, which allowed users to group blocks in a flex based layout. This contributed to a larger initiative of giving pro users the ability to create more responsive layouts and expressive.",
+          "I was a part of the team that launched Stacks, which allowed users to group blocks in a flex based layout. This contributed to a larger initiative of giving pro users the ability to create more responsive layouts.",
         period: "2026",
         actionItems: [
           "Implemented editor fields for configuring Stacks",
@@ -39,26 +33,26 @@ export const WORKS: PortfolioEntry[] = [
         },
         galleryMedia: [
           {
-            src: cloudVideo("stack_creation"),
-            thumbnailSrc: cloudThumb("stack_creation"),
+            src: "/media/videos/stack_creation.mp4",
+            thumbnailSrc: "/media/videos/stack_creation.webp",
             aspectRatio: "16/9",
             type: "video",
           },
           {
-            src: cloudVideo("stack-inline-resizing"),
-            thumbnailSrc: cloudThumb("stack-inline-resizing"),
+            src: "/media/videos/stack-inline-resizing.mp4",
+            thumbnailSrc: "/media/videos/stack-inline-resizing.webp",
             aspectRatio: "16/9",
             type: "video",
           },
           {
-            src: cloudVideo("stack_inline_gap_control"),
-            thumbnailSrc: cloudThumb("stack_inline_gap_control"),
+            src: "/media/videos/stack_inline_gap_control.mp4",
+            thumbnailSrc: "/media/videos/stack_inline_gap_control.webp",
             aspectRatio: "16/9",
             type: "video",
           },
           {
-            src: cloudVideo("stack_freestyle"),
-            thumbnailSrc: cloudThumb("stack_freestyle"),
+            src: "/media/videos/stack_freestyle.mp4",
+            thumbnailSrc: "/media/videos/stack_freestyle.webp",
             aspectRatio: "16/9",
             type: "video",
           },
@@ -69,7 +63,7 @@ export const WORKS: PortfolioEntry[] = [
         kind: "project",
         projectTitle: "Layers Panel",
         excerpt:
-          "I was the sole developer responsible for the Layers Panel, an interface that provides a quick, accessible way access to every block in a section. I worked closely with our teams designer to deliver this feature that was very well received by our pro users",
+          "I was the sole developer responsible for the Layers Panel, an interface that provides a quick, accessible way to access every block in a section. I worked closely with our teams designer to deliver this feature that was very well received by our pro users",
         period: "2025",
         actionItems: [
           "Owned the feature end to end, from implementation to launch",
@@ -78,27 +72,37 @@ export const WORKS: PortfolioEntry[] = [
         ],
         galleryMedia: [{
           type: 'image',
-          src: "/images/layers_panel/1.png"
+          src: "/media/images/layers_panel/1.webp"
         },
         {
           type: 'image',
-          src: "/images/layers_panel/2.png"
+          src: "/media/images/layers_panel/2.webp"
         },
         {
-          src: cloudVideo("layers_panel"),
+          src: "/media/videos/layers_panel.mp4",
+          thumbnailSrc: "/media/videos/layers_panel.webp",
           aspectRatio: "16/9",
           type: "video",
-          thumbnailSrc: cloudThumb("layers_panel")
         },],
         projectType: "desktop",
       },
       {
         kind: "project",
         projectTitle: "Hide/Show Blocks",
+        actionItems: [
+          'Owned both the rendering and the user interface for the Hide/Show Blocks feature',
+          'Extended the layers panel to support the feature',
+
+        ],
         excerpt:
-          "Built block visibility controls so editor users can hide and show blocks per breakpoint.",
+          "Hide/Show Blocks lets users hide blocks per breakpoint. I built it with two other engineers as part of a larger push toward pro workflows, replacing a tedious workaround users had long requested a fix for.",
         period: "2025",
-        galleryMedia: [],
+        galleryMedia: [{
+          type: 'video',
+          aspectRatio: "16/9",
+          src: '/media/videos/hide_show.mp4',
+          thumbnailSrc: '/media/videos/hide_show.webp',
+        }],
         projectType: "desktop",
       },
       {
@@ -116,40 +120,35 @@ export const WORKS: PortfolioEntry[] = [
           {
             aspectRatio: "756/431",
             type: "video",
-            src: cloudVideo("custom_dropdowns"),
-            thumbnailSrc: cloudThumb("custom_dropdowns"),
+            src: "/media/videos/custom_dropdowns.mp4",
+            thumbnailSrc: "/media/videos/custom_dropdowns.webp",
           },
         ],
         projectType: "desktop",
       },
       {
         kind: "project",
-        projectTitle: "Layout Suggestions & Layout Switcher",
-        excerpt:
-          "Helped build curated section layout suggestions and the Layout Switcher for editor users.",
-        period: "2024",
-        actionItems: [
-          "Worked closely with product designers on curated, scalable layout suggestions",
-          "Contributed to a feature used ~600K times per month by 187K+ users",
-        ],
-        galleryMedia: [],
-        projectType: "desktop",
-      },
-      {
-        kind: "project",
         projectTitle: "Link Editor Redesign",
         excerpt:
-          "Redesigned the Link Editor used across 18 website-editing surfaces.",
+          "One of my first major projects at Squarespace as a full-time engineer was redesigning the Link Editor, a bulky modal that made link editing clunky and disjointed. I also packaged and implemented the new editor across a variety of editing surfaces.",
         period: "2023",
         actionItems: [
-          "Delivered the full redesign of the Link Editor",
+          "Created a reusable Link Editor package that could be easily integrated across different editing surfaces and repos",
           "Rolled it out across 18 high-traffic editing surfaces",
+          "Collaborated with several teams to coordinate the rollout of the new Link Editor across the platform"
         ],
         link: {
           label: "Learn more",
           href: "https://support.squarespace.com/hc/en-us/articles/206232858-Add-links-to-your-site",
         },
-        galleryMedia: [],
+        galleryMedia: [
+          { type: "image", src: "/media/images/link_editor/1.webp" },
+          { type: "image", src: "/media/images/link_editor/2.webp" },
+          { type: "image", src: "/media/images/link_editor/3.webp" },
+          { type: "image", src: "/media/images/link_editor/4.webp" },
+          { type: "image", src: "/media/images/link_editor/5.webp" },
+          { type: "image", src: "/media/images/link_editor/6.webp" },
+        ],
         projectType: "desktop",
       },
     ],
@@ -166,12 +165,12 @@ export const WORKS: PortfolioEntry[] = [
       "Launched fundraising and advertising campaigns",
     ],
     galleryMedia: [
-      { type: "image", src: "/images/ourcampus/1.png" },
-      { type: "image", src: "/images/ourcampus/2.png" },
-      { type: "image", src: "/images/ourcampus/3.png" },
-      { type: "image", src: "/images/ourcampus/4.png" },
-      { type: "image", src: "/images/ourcampus/5.png" },
-      { type: "image", src: "/images/ourcampus/6.png" },
+      { type: "image", src: "/media/images/ourcampus/1.webp" },
+      { type: "image", src: "/media/images/ourcampus/2.webp" },
+      { type: "image", src: "/media/images/ourcampus/3.webp" },
+      { type: "image", src: "/media/images/ourcampus/4.webp" },
+      { type: "image", src: "/media/images/ourcampus/5.webp" },
+      { type: "image", src: "/media/images/ourcampus/6.webp" },
     ],
     projectType: "mobile",
   },
@@ -191,11 +190,11 @@ export const WORKS: PortfolioEntry[] = [
       href: "https://github.com/privacy-tech-lab/privacy-pioneer",
     },
     galleryMedia: [
-      { type: "image", src: "/images/privacy_pioneer/1.png" },
-      { type: "image", src: "/images/privacy_pioneer/2.png" },
-      { type: "image", src: "/images/privacy_pioneer/3.png" },
-      { type: "image", src: "/images/privacy_pioneer/4.png" },
-      { type: "image", src: "/images/privacy_pioneer/5.png" },
+      { type: "image", src: "/media/images/privacy_pioneer/1.webp" },
+      { type: "image", src: "/media/images/privacy_pioneer/2.webp" },
+      { type: "image", src: "/media/images/privacy_pioneer/3.webp" },
+      { type: "image", src: "/media/images/privacy_pioneer/4.webp" },
+      { type: "image", src: "/media/images/privacy_pioneer/5.webp" },
     ],
     projectType: "desktop",
   },
@@ -218,15 +217,15 @@ export const WORKS: PortfolioEntry[] = [
       {
         type: "embed",
         src: "/enigma/index.html",
-        thumbnailSrc: "/images/enigma/enigma_main.png",
+        thumbnailSrc: "/media/images/enigma/enigma_main.webp",
         posterLabel: "Play the game",
         aspectRatio: "16/9",
         desktopOnly: true,
       },
-      { type: "image", src: "/images/enigma/1.png" },
-      { type: "image", src: "/images/enigma/2.png" },
-      { type: "image", src: "/images/enigma/3.png" },
-      { type: "image", src: "/images/enigma/4.png" },
+      { type: "image", src: "/media/images/enigma/1.webp" },
+      { type: "image", src: "/media/images/enigma/2.webp" },
+      { type: "image", src: "/media/images/enigma/3.webp" },
+      { type: "image", src: "/media/images/enigma/4.webp" },
     ],
     projectType: "desktop",
   },

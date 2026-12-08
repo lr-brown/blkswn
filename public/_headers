@@ -1,0 +1,9 @@
+# Static media never changes at a given path, so let browsers reuse it
+# without revalidating on every visit.
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/enigma/*
+  Cache-Control: public, max-age=31536000, immutable
+# Vite fingerprints everything in /assets
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

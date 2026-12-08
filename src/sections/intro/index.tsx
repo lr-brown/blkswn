@@ -9,7 +9,7 @@ const OutlinedImage = () => (
     <div className="intro-portrait">
       <img
         className="intro-picture"
-        src="/images/logan.png"
+        src="/media/images/logan.webp"
         alt="Portrait of Logan Brown with his dog, Shea, peeking out of a backpack"
       />
       <span className="speech-bubble" aria-hidden="true">
