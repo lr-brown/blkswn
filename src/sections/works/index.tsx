@@ -12,6 +12,8 @@ export type GalleryMedia = {
   type: "image" | "video" | "embed";
   src: string;
   thumbnailSrc?: string;
+  /** Embeds only: text shown on the click-to-load poster. */
+  posterLabel?: string;
   aspectRatio?: string;
   desktopOnly?: boolean;
 };

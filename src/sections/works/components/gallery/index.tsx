@@ -19,6 +19,8 @@ const FlexibleMedia = ({
   const selectedMedia = allMedia[shown];
   const classNameWithFade = `${className} ${fadingOut ? "fade-out" : "fade-in"}`;
   const alt = `Screenshot ${shown + 1} of ${allMedia.length}`;
+  // Heavy embeds (Unity WebGL) only mount after an explicit click.
+  const [activatedSrc, setActivatedSrc] = useState<string | null>(null);
   const style = useMemo(() => {
     return {
       "--media-aspect-ratio": selectedMedia.aspectRatio ?? "auto",
@@ -57,12 +59,34 @@ const FlexibleMedia = ({
 
   return selectedMedia.type === "embed" ? (
     <div className="embed-frame" style={style}>
-      <iframe
-        {...sharedProps}
-        title={alt}
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowFullScreen
-      />
+      {activatedSrc === selectedMedia.src ? (
+        <iframe
+          {...sharedProps}
+          title={alt}
+          loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+        />
+      ) : (
+        <button
+          key={shown}
+          type="button"
+          className={`embed-poster ${fadingOut ? "fade-out" : "fade-in"}`}
+          onAnimationEnd={onAnimationEndInternal}
+          onClick={() => setActivatedSrc(selectedMedia.src)}
+          aria-label={selectedMedia.posterLabel ?? "Play interactive demo"}
+        >
+          {selectedMedia.thumbnailSrc && (
+            <img src={selectedMedia.thumbnailSrc} alt="" decoding="async" />
+          )}
+          <span className="play-icon" aria-hidden="true">
+            {"▶"}
+          </span>
+          {selectedMedia.posterLabel && (
+            <span className="poster-label">{selectedMedia.posterLabel}</span>
+          )}
+        </button>
+      )}
     </div>
   ) : selectedMedia.type === "video" ? (
     <video
@@ -76,7 +100,7 @@ const FlexibleMedia = ({
       disablePictureInPicture
     />
   ) : (
-    <img {...sharedProps} alt={alt} />
+    <img {...sharedProps} alt={alt} decoding="async" fetchPriority="high" />
   );
 };
 
@@ -101,6 +125,8 @@ const Thumb = ({
           style={{ position: "absolute" }}
           className="child"
           src={item.thumbnailSrc}
+          loading="lazy"
+          decoding="async"
           alt={`Screenshot ${index + 1} of ${total}`}
         />
       )}
@@ -109,6 +135,9 @@ const Thumb = ({
     <img
       className="child"
       src={item.src}
+      loading="lazy"
+      decoding="async"
+      style={item.aspectRatio ? { aspectRatio: item.aspectRatio } : undefined}
       alt={`Screenshot ${index + 1} of ${total}`}
     />
   );

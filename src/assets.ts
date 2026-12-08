@@ -4,7 +4,7 @@ const CLOUDINARY_BASE = "https://res.cloudinary.com/ewatu3u9/video/upload";
 const cloudVideo = (id: string) =>
   `${CLOUDINARY_BASE}/f_auto,q_auto/${id}.mp4`;
 const cloudThumb = (id: string) =>
-  `${CLOUDINARY_BASE}/f_auto,q_auto,w_400/${id}.jpg`;
+  `${CLOUDINARY_BASE}/f_auto,q_auto,w_240/${id}.jpg`;
 
 export const EXPERIENCE: { period: string; company: string; role: string }[] = [
   { period: "2023 - 2026", company: "Squarespace", role: "Product Engineer" },
@@ -218,6 +218,8 @@ export const WORKS: PortfolioEntry[] = [
       {
         type: "embed",
         src: "/enigma/index.html",
+        thumbnailSrc: "/images/enigma/enigma_main.png",
+        posterLabel: "Play the game",
         aspectRatio: "16/9",
         desktopOnly: true,
       },
