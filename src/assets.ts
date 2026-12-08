@@ -42,25 +42,25 @@ export const WORKS: PortfolioEntry[] = [
             src: cloudVideo("stack_creation"),
             thumbnailSrc: cloudThumb("stack_creation"),
             aspectRatio: "16/9",
-            type: "embed",
+            type: "video",
           },
           {
             src: cloudVideo("stack-inline-resizing"),
             thumbnailSrc: cloudThumb("stack-inline-resizing"),
             aspectRatio: "16/9",
-            type: "embed",
+            type: "video",
           },
           {
             src: cloudVideo("stack_inline_gap_control"),
             thumbnailSrc: cloudThumb("stack_inline_gap_control"),
             aspectRatio: "16/9",
-            type: "embed",
+            type: "video",
           },
           {
             src: cloudVideo("stack_freestyle"),
             thumbnailSrc: cloudThumb("stack_freestyle"),
             aspectRatio: "16/9",
-            type: "embed",
+            type: "video",
           },
         ],
         projectType: "desktop",
@@ -87,7 +87,7 @@ export const WORKS: PortfolioEntry[] = [
         {
           src: cloudVideo("layers_panel"),
           aspectRatio: "16/9",
-          type: "embed",
+          type: "video",
           thumbnailSrc: cloudThumb("layers_panel")
         },],
         projectType: "desktop",
@@ -115,7 +115,7 @@ export const WORKS: PortfolioEntry[] = [
         galleryMedia: [
           {
             aspectRatio: "756/431",
-            type: "embed",
+            type: "video",
             src: cloudVideo("custom_dropdowns"),
             thumbnailSrc: cloudThumb("custom_dropdowns"),
           },
@@ -217,7 +217,7 @@ export const WORKS: PortfolioEntry[] = [
     galleryMedia: [
       {
         type: "embed",
-        src: "/Enigma/index.html",
+        src: "/enigma/index.html",
         aspectRatio: "16/9",
         desktopOnly: true,
       },

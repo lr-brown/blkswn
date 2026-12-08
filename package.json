@@ -5,20 +5,12 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-scripts": "5.0.1",
-    "web-vitals": "^6.2.3",
     "yet-another-react-lightbox": "^3.21.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app"
-    ]
+    "start": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
   },
   "browserslist": {
     "production": [
@@ -35,7 +27,10 @@
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "prettier": "3.10.1",
-    "typescript": "^4.9.5"
-  }
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  },
+  "type": "module"
 }
